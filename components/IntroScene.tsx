@@ -5,6 +5,7 @@ import { weekdayOf } from "@/lib/date";
 import Monogram from "./Monogram";
 import CoupleName from "./CoupleName";
 import SealBurst from "./SealBurst";
+import GhostFlowers from "./GhostFlowers";
 import EnvButterflies from "./EnvButterflies";
 import { defaultWedding } from "@/lib/wedding";
 import { BOUQUETS, bouquetSrc, openingPalette, type OpeningPalette } from "@/lib/opening";
@@ -161,6 +162,8 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       </div>
 
       <div className="intro-shade" />
+      {/* spring blooms scattered among the prints (light, so the envelope stays the focus) */}
+      <GhostFlowers seed="opening" count={16} className="intro-flowers" />
       <div className="intro-linen" />
       <div className="intro-leak" />
 
@@ -176,7 +179,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       <div className="intro-content">
         <header className="intro-head">
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
-          <h1 className="intro-names"><CoupleName onDark /></h1>
+          <h1 className="intro-names"><CoupleName /></h1>
           <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
         </header>
 
@@ -195,7 +198,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
               <span className="card-body">
                 {o.invited && <span className="card-invited">{o.invited}</span>}
                 {o.to && <span className="card-to">{o.to}</span>}
-                <span className="card-names">{wedding.nameImage ? <CoupleName /> : <>{wedding.bride} <i>&amp;</i> {wedding.groom}</>}</span>
+                <span className="card-names">{wedding.nameImage ? <CoupleName /> : <>{wedding.groom} <i>&amp;</i> {wedding.bride}</>}</span>
                 <span className="card-when">
                   <span>{weekday.slice(0, 3)}</span>
                   <b>{Number(wedding.dateISO.slice(8, 10))}</b>

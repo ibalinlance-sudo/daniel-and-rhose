@@ -13,6 +13,14 @@ function diff(target: Date) {
   return { done: ms === 0, units: { Days: Math.floor(s / 86400), Hours: Math.floor((s % 86400) / 3600), Minutes: Math.floor((s % 3600) / 60), Seconds: s % 60 } };
 }
 
+// corner clusters: [flower f1…f14, size % of the cluster, left %, top %, rotation] — drawn for each corner on its own
+const CORNERS: [string, [number, number, number, number, number][]][] = [
+  ["tl", [[5, 58, 0, 0, 10], [9, 36, 50, 4, -24], [3, 30, 6, 52, 36]]],
+  ["tr", [[2, 56, 42, 0, -14], [14, 38, 12, 8, 22], [12, 28, 62, 54, 4]]],
+  ["bl", [[7, 56, 0, 42, 18], [11, 36, 46, 58, -10], [4, 28, 8, 12, 40]]],
+  ["br", [[11, 58, 42, 40, -16], [6, 36, 12, 60, 12], [8, 28, 62, 10, 30]]],
+];
+
 export default function Hero() {
   const wedding = useWedding();
   const ref = useRef<HTMLElement>(null);
@@ -91,12 +99,23 @@ export default function Hero() {
         {slides.map((s, i) => (
           <picture key={i} className={`hero-slide ${i === slide ? "on" : ""}`}>
             {s.m && s.d && <source media="(min-width: 760px)" srcSet={s.d} />}
-            <img src={s.m ?? s.d} alt={i === 0 ? `${wedding.bride} and ${wedding.groom}` : ""}
+            <img src={s.m ?? s.d} alt={i === 0 ? `${wedding.groom} and ${wedding.bride}` : ""}
               loading={i < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={i === 0 ? "high" : "auto"} />
           </picture>
         ))}
       </div>
       <div className="shade" />
+      {/* spring blooms tucked into the four corners of the photo */}
+      <div className="hero-corners" aria-hidden>
+        {CORNERS.map(([pos, blooms]) => (
+          <span key={pos} className={`hc hc-${pos}`}>
+            {blooms.map(([n, size, x, y, rot], i) => (
+              <img key={i} src={`/decoration/flowers/f${n}.webp`} alt="" decoding="async"
+                style={{ width: `${size}%`, left: `${x}%`, top: `${y}%`, rotate: `${rot}deg`, animationDelay: `${-i * 1.6}s` }} />
+            ))}
+          </span>
+        ))}
+      </div>
 
       <div className="hero-inner">
         <p className="hero-eyebrow">We&rsquo;re getting married!</p>

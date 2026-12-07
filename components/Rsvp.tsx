@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import PaperBackdrop from "./PaperBackdrop";
 import { useWedding } from "./WeddingProvider";
 import { findInvite, type GuestEntry, type RsvpMode } from "@/lib/wedding";
-import Photo from "./Photo";
 import Monogram from "./Monogram";
 import { IconArrow } from "./Icons";
 import { GuestFinder, GuestTicket, PaxPicker, initials } from "./RsvpFinder";
@@ -34,8 +34,8 @@ export default function Rsvp() {
 
   return (
     <section id="rsvp" className="rsvp">
-      <div className="bg-photo kenburns"><Photo name="rsvp" alt="" /></div>
-      <div className="shade" />
+      {/* the opening scene's look: prints on light blush paper with spring blooms between them */}
+      <PaperBackdrop seed="rsvp" offset={6} captions={["", "see you there", "", "", "♡", ""]} />
       <div className="rsvp-panel reveal">
         <Monogram />
         <p className="rsvp-script">Will you join us?</p>

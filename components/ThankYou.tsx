@@ -2,6 +2,7 @@
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
 import Monogram from "./Monogram";
+import CoupleName from "./CoupleName";
 
 export default function ThankYou() {
   const wedding = useWedding();
@@ -11,6 +12,8 @@ export default function ThankYou() {
       <div className="bg-photo kenburns"><Photo name="thanks" alt="" /></div>
       <div className="shade" />
       <div className="thanks-inner">
+        <img className="thanks-bloom tb-1" src="/decoration/flowers/f5.webp" alt="" aria-hidden loading="lazy" />
+        <img className="thanks-bloom tb-2" src="/decoration/flowers/f12.webp" alt="" aria-hidden loading="lazy" />
         <p className="thanks-eyebrow reveal">A Note of Thanks</p>
         <h2 className="thanks-title reveal d1">
           <span className="thanks-script">{line1.replace(/,\s*$/, "")}</span>
@@ -19,7 +22,7 @@ export default function ThankYou() {
         <p className="thanks-body reveal d2">{wedding.thanks.body}</p>
         <div className="thanks-sign reveal d3">
           <span className="thanks-with">With all our love,</span>
-          <span className="thanks-names">{wedding.bride} &amp; {wedding.groom}</span>
+          <span className="thanks-names"><CoupleName /><span className="sr-only">{wedding.groom} &amp; {wedding.bride}</span></span>
           <span className="thanks-seal"><Monogram /></span>
         </div>
       </div>

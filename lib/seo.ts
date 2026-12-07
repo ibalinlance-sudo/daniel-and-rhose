@@ -17,7 +17,7 @@ export function shareMeta(w: Wedding, to?: string | null): Metadata {
   // the old template default counts as "not chosen", so an earlier dashboard save still gets the new preview
   const chosen = w.meta.image && !LEGACY_IMAGES.has(w.meta.image) ? w.meta.image : "";
   const img = chosen || defaultWedding.meta.image || w.photos.slots.hero.d || w.photos.slots.hero.m;
-  const couple = `${w.bride} & ${w.groom}`;
+  const couple = `${w.groom} & ${w.bride}`;
   const invite = findInvite(w, to ?? null);
   const nick = invite ? invite.nickname.trim() || invite.name.trim().split(/\s+/)[0] : "";
 
@@ -46,7 +46,7 @@ export function shareMeta(w: Wedding, to?: string | null): Metadata {
 
 /** schema.org Event for search engines: the ceremony, with the reception venue as a second location (one place when they match). */
 export function eventJsonLd(w: Wedding) {
-  const couple = `${w.bride} & ${w.groom}`;
+  const couple = `${w.groom} & ${w.bride}`;
   const place = (v: { name: string; address: string; mapUrl?: string }) => ({ "@type": "Place", name: v.name, address: v.address, ...(v.mapUrl ? { hasMap: v.mapUrl } : {}) });
   const sameVenue = w.ceremony.name.trim() === w.reception.name.trim();
   const img = (w.meta.image && !LEGACY_IMAGES.has(w.meta.image) ? w.meta.image : defaultWedding.meta.image) || w.photos.slots.hero.d || w.photos.slots.hero.m;
@@ -64,6 +64,6 @@ export function eventJsonLd(w: Wedding) {
     inLanguage: "en",
     image: img ? [abs(img)] : undefined,
     url: abs("/"),
-    organizer: { "@type": "Person", name: `${w.brideFull || w.bride} & ${w.groomFull || w.groom}`, url: abs("/") },
+    organizer: { "@type": "Person", name: `${w.groomFull || w.groom} & ${w.brideFull || w.bride}`, url: abs("/") },
   };
 }

@@ -91,6 +91,7 @@ export default function Reminders() {
             );
           })}
         </div>
+        {r.outro && <p className="gr-outro reveal">{r.outro}</p>}
       </div>
     </section>
   );

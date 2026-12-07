@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Opening from "@/components/Opening";
 import Hero from "@/components/Hero";
 import PersonalLetter from "@/components/PersonalLetter";
@@ -23,6 +22,7 @@ import Gifts from "@/components/Gifts";
 import Footer from "@/components/Footer";
 import RevealObserver from "@/components/RevealObserver";
 import Particles from "@/components/Particles";
+import GhostFlowers from "@/components/GhostFlowers";
 import { WeddingProvider } from "@/components/WeddingProvider";
 import { getContent } from "@/lib/content";
 import { findInvite, forClient } from "@/lib/wedding";
@@ -37,6 +37,9 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   const to = (await searchParams).to;
   return shareMeta(await getContent(), Array.isArray(to) ? to[0] : to);
 }
+
+// sections on a dark background: their ghost flowers glow instead of darkening
+const DARK = new Set<SectionKey>(["video"]);
 
 // Each movable section; the order and visibility come from the dashboard (Layout tab).
 const BLOCKS: Record<SectionKey, () => React.ReactNode> = {
@@ -82,7 +85,13 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
       <Opening />
       <main>
         <Hero />
-        {order.map((k) => <Fragment key={k}>{k === "moments" ? <Moments photos={moments} /> : BLOCKS[k]()}</Fragment>)}
+        {/* each section gets its own faint, randomly scattered flowers (components/GhostFlowers.tsx) */}
+        {order.map((k) => (
+          <div key={k} className="ghost-wrap">
+            {k === "moments" ? <Moments photos={moments} /> : BLOCKS[k]()}
+            <GhostFlowers seed={k} dark={DARK.has(k)} />
+          </div>
+        ))}
       </main>
       <Footer />
       <RevealObserver />

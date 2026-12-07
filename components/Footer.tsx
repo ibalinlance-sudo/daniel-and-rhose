@@ -1,7 +1,9 @@
 "use client";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
+import CoupleName from "./CoupleName";
 import Bubbles from "./Bubbles";
+import SectionButterflies from "./SectionButterflies";
 import { IconUp } from "./Icons";
 import { menuSections } from "@/lib/sections";
 
@@ -18,9 +20,17 @@ export default function Footer() {
   return (
     <footer id="footer" className="footer">
       <Bubbles />
+      {/* spring blooms in the two top corners */}
+      <span className="footer-bloom fb-l" aria-hidden>
+        <img src="/decoration/flowers/f5.webp" alt="" loading="lazy" /><img src="/decoration/flowers/f9.webp" alt="" loading="lazy" />
+      </span>
+      <span className="footer-bloom fb-r" aria-hidden>
+        <img src="/decoration/flowers/f2.webp" alt="" loading="lazy" /><img src="/decoration/flowers/f12.webp" alt="" loading="lazy" />
+      </span>
       <div className="footer-main">
         <span className="footer-seal"><Monogram /></span>
-        <p className="footer-names">{wedding.bride} <span>&amp;</span> {wedding.groom}</p>
+        <p className="footer-thanks">Thank you for being part of our story</p>
+        <h2 className="footer-names"><CoupleName /><span className="sr-only">{wedding.groom} &amp; {wedding.bride}</span></h2>
         <p className="footer-date"><span>{wedding.dateLabel}</span><i aria-hidden /><span>{wedding.ceremony.name}</span></p>
         {wedding.hashtag && <p className="footer-hash">{wedding.hashtag}</p>}
 
@@ -33,6 +43,7 @@ export default function Footer() {
         </button>
       </div>
 
+      <SectionButterflies id="footer" perch=".footer-seal, .footer-names, .footer-thanks, .footer-bloom img, .footer-hash" count={3} />
       <div className="footer-bottom">
         <p className="footer-love">Made with love · {year}</p>
         <p className="footer-credit">

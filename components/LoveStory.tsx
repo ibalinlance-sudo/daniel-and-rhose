@@ -1,87 +1,71 @@
 "use client";
-// Love story: a timeline of chapters (when · title · text · photo), edited in the dashboard's Love Story tab.
-// Scroll animation: each chapter card swings in from its own side (left, then right…) every time it scrolls
-// into view. Only the card moves; its photo and words stay still inside it.
-import { useEffect, useRef } from "react";
+// "Our Story": a photo-booth strip (the chapters' photos, top to bottom) beside the story itself (one paragraph per
+// chapter), signed "With love" and the couple's names. Edited in the dashboard's Love Story tab.
+// The strip is dropped in with a slight tilt; the paragraphs rise in one after another (RevealObserver adds .in).
 import Image from "next/image";
 import { useWedding } from "./WeddingProvider";
-import { photoSide } from "@/lib/wedding";
-import SectionDeco from "./SectionDeco";
+import CoupleName from "./CoupleName";
 import Bubbles from "./Bubbles";
+import SectionButterflies from "./SectionButterflies";
+
 
 export default function LoveStory() {
   const { loveStory } = useWedding();
   const chapters = (loveStory?.chapters ?? []).filter((c) => c.title || c.text || c.image);
-  const line = useRef<HTMLOListElement>(null);
-
-  useEffect(() => {
-    const ol = line.current;
-    if (!ol) return;
-    // watch the still outer slot (li), never the swinging card: the card starts pushed off the side and turned in 3D,
-    // and some in-app browsers (Messenger, Instagram) measure that sliver as "not visible", so it never appeared
-    const items = Array.from(ol.querySelectorAll<HTMLElement>(".story-slot"));
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("seen"));
-      return;
-    }
-    // reveal when a card comes on screen; reset once it is fully off screen, so it plays again next time
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
-      if (e.intersectionRatio >= 0.08) e.target.classList.add("seen");
-      else if (!e.isIntersecting) e.target.classList.remove("seen");
-    }), { threshold: [0, 0.08] });
-
-    // wait until the envelope intro is gone, so no card plays its reveal behind it
-    let mo: MutationObserver | undefined;
-    const start = () => items.forEach((el) => io.observe(el));
-    if (document.body.classList.contains("locked")) {
-      mo = new MutationObserver(() => {
-        if (!document.body.classList.contains("locked")) { mo?.disconnect(); start(); }
-      });
-      mo.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    } else start();
-    return () => { io.disconnect(); mo?.disconnect(); };
-  }, [chapters.length]);
-
   if (!chapters.length) return null;
+  const photos = chapters.filter((c) => c.image).slice(0, 4);
+  const paragraphs = chapters.filter((c) => c.text);
 
   return (
-    <section id="love-story" className="section sec-cream grain story has-deco">
-      <SectionDeco spots={["tr", "bl", "ml"]} />
+    <section id="love-story" className="section story-booth">
       <Bubbles variant="scatter" />
+      {/* butterflies that flutter in and settle on the strip, the titles and the signature (tap one to send it off) */}
+      <SectionButterflies id="story" perch=".sb-title, .sb-strip, .sb-shot, .sb-ch-title, .sb-names" count={4} />
       <div className="container">
         <header className="sec-head reveal">
-          <p className="eyebrow">{loveStory.eyebrow}</p>
-          <h2 className="title">{loveStory.title}</h2>
-          <div className="rule" />
-          {loveStory.intro && <p className="lead story-intro">{loveStory.intro}</p>}
+          <h2 className="sb-title">
+            {loveStory.title || "Our Story"}
+          </h2>
+          {loveStory.intro && <p className="lead sb-intro">{loveStory.intro}</p>}
         </header>
 
-        <ol ref={line} className="story-line">
-          {chapters.map((c, i) => (
-            <li key={i} className="story-slot">
-             <div className={`story-item ${photoSide(c, i) === "right" ? "flip" : ""}`}>
-              {c.image && (
-                <figure className="story-photo">
-                  <span className="story-shot">
-                    {/* Library photos are 2000×3000 originals but show at ≤340px: serve a resized copy so it
-                        downloads and decodes fast. Fetch early (eager, low priority) so it is ready before the card
-                        swings in. Uploaded/remote photos pass through untouched. */}
-                    {/* the whole photo at its own shape (portrait or landscape), never cropped */}
-                    <Image src={c.image} alt={c.title} width={0} height={0} sizes="(max-width: 759px) 46vw, 340px" quality={78}
-                      style={{ width: "100%", height: "auto" }}
-                      loading="eager" fetchPriority="low" unoptimized={!c.image.startsWith("/")} />
-                  </span>
-                </figure>
-              )}
-              <div className="story-text">
-                {c.when && <p className="story-when">{c.when}</p>}
-                {c.title && <h3 className="story-title">{c.title}</h3>}
-                {c.text && <p className="story-body">{c.text}</p>}
+        <div className={`sb-grid ${photos.length ? "" : "sb-no-strip"}`}>
+          {photos.length > 0 && (
+            <figure className="sb-strip reveal">
+              <span className="sb-tape" aria-hidden />
+              <img className="sb-bloom sb-bloom-1" src="/decoration/flowers/f5.webp" alt="" aria-hidden loading="lazy" />
+              <img className="sb-bloom sb-bloom-2" src="/decoration/flowers/f9.webp" alt="" aria-hidden loading="lazy" />
+              {photos.map((c, i) => (
+                <span key={c.image + i} className="sb-shot">
+                  {/* the strip shows ≤ 260px wide: serve a resized copy; uploaded/remote photos pass through untouched */}
+                  <Image src={c.image} alt={c.title || `Daniel and Rhose, photo ${i + 1}`} fill sizes="(max-width: 759px) 44vw, 260px"
+                    quality={80} unoptimized={!c.image.startsWith("/")} />
+                </span>
+              ))}
+            </figure>
+          )}
+
+          <div className="sb-text">
+            {/* a little vine: one bud per chapter, its title above the paragraph */}
+            {paragraphs.map((c, i) => (
+              <div key={i} className={`sb-chapter reveal d${Math.min(i, 3) + 1}`}>
+                <span className="sb-bud" aria-hidden />
+                {(c.when || c.title) && (
+                  <h3 className="sb-ch-title">
+                    {c.when && <span className="sb-when">{c.when}</span>}
+                    {c.title}
+                  </h3>
+                )}
+                <p className="sb-p">{c.text}</p>
               </div>
-             </div>
-            </li>
-          ))}
-        </ol>
+            ))}
+          </div>
+        </div>
+
+        <footer className="sb-sign reveal">
+          <span className="sb-with">{loveStory.eyebrow || "With love"}</span>
+          <span className="sb-names"><CoupleName /></span>
+        </footer>
       </div>
     </section>
   );

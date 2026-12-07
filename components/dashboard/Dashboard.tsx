@@ -115,7 +115,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           <div className="db-brand">
             <span className="db-mono" style={{ WebkitMaskImage: `url("${c.monogramImage}")`, maskImage: `url("${c.monogramImage}")` }} />
             <div>
-              <strong>{c.bride} &amp; {c.groom}</strong>
+              <strong>{c.groom} &amp; {c.bride}</strong>
               <small className="db-desk-only">Invitation dashboard</small>
               <small className={`db-mob-status db-status-${dirty ? "dirty" : status.kind === "err" ? "err" : "ok"}`}>
                 {status.kind === "saving" ? "Saving…" : dirty ? "Unsaved changes" : "All changes saved"}
@@ -220,7 +220,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
           {tab === "opening" && <OpeningEditor c={c} up={up} connected={connected} />}
 
           {tab === "style" && (
-            <ThemeEditor theme={c.theme} enabled={connected} couple={`${c.bride} & ${c.groom}`} onChange={(t) => up((d) => { d.theme = { ...t, sizes: t.sizes ?? {} }; })} />
+            <ThemeEditor theme={c.theme} enabled={connected} couple={`${c.groom} & ${c.bride}`} onChange={(t) => up((d) => { d.theme = { ...t, sizes: t.sizes ?? {} }; })} />
           )}
 
           {tab === "venues" && (
@@ -438,7 +438,7 @@ export default function Dashboard({ initial, connected, invitesSource, sheetUrl,
                 if (h.has(id)) h.delete(id); else h.add(id);
                 d.rsvp.hiddenWishes = [...h];
               })}
-              tables={c.seating?.tables ?? {}} couple={`${c.bride} & ${c.groom}`}
+              tables={c.seating?.tables ?? {}} couple={`${c.groom} & ${c.bride}`}
               onSetTable={(key, table) => up((d) => {
                 const t = { ...(d.seating?.tables ?? {}) };
                 if (table.trim()) t[key] = table; else delete t[key];

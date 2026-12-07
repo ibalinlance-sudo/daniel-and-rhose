@@ -5,6 +5,8 @@ import qrcode from "qrcode-generator";
 import { useWedding } from "./WeddingProvider";
 import { QR } from "./Venues";
 import Monogram from "./Monogram";
+import PaperBackdrop from "./PaperBackdrop";
+import SectionButterflies from "./SectionButterflies";
 import { IconCopy, IconCheck } from "./Icons";
 import { useToast, copyText } from "./useToast";
 import { resizeImage, blobToBase64 } from "./dashboard/upload";
@@ -68,7 +70,7 @@ export default function SnapShare() {
   // the upload QR opens the site straight on this card (components/Opening.tsx skips the envelope for ?upload=1)
   const uploadUrl = url && `${url}?upload=1`;
 
-  const couple = `${wedding.bride} & ${wedding.groom}`;
+  const couple = `${wedding.groom} & ${wedding.bride}`;
   const text = `You're invited to the wedding of ${couple}! ${wedding.hashtag ?? ""}`.trim();
   const links = useMemo(() => {
     if (!url) return [];
@@ -93,7 +95,7 @@ export default function SnapShare() {
   const saveQr = (value = url, kind = "invitation") => {
     const a = document.createElement("a");
     a.href = qrPng(value);
-    a.download = `${wedding.bride}-${wedding.groom}-${kind}-QR.png`.replace(/\s+/g, "-");
+    a.download = `${wedding.groom}-${wedding.bride}-${kind}-QR.png`.replace(/\s+/g, "-");
     a.click();
   };
 
@@ -138,36 +140,69 @@ export default function SnapShare() {
   }, [result]);
   const toWall = () => { setResult(null); window.dispatchEvent(new CustomEvent("moments-refresh", { detail: { scroll: true } })); };
   const sendMore = () => { setResult(null); input.current?.click(); };
+  const album = snap?.album;
   const showScan = snap?.scan !== false, showShare = snap?.share !== false, showUpload = snap?.uploads !== false;
   // the visible parts are numbered in order (I, II, III) and the card sizes itself to them
   const parts = [showScan && "scan", showShare && "share", showUpload && "upload"].filter(Boolean) as string[];
   const num = (p: string) => (parts.length > 1 ? ["I", "II", "III"][parts.indexOf(p)] : "");
   if (!parts.length) return null;
 
-  const prints = [0, 1, 2, 3, 4, 5].map((i) => wedding.photos.collage?.[i] ?? `/images/c${i + 1}.webp`);
   const caps = ["say cheese", "", "us, always", "", "♡", ""];
 
   return (
     <section id="snap-share" className="snap">
-      {/* the opening scene's mood: burgundy glow, scattered prints, linen grain and a slow light leak */}
-      <div className="snap-bg" aria-hidden>
-        {prints.map((src, i) => (
-          <figure key={i} className={`snap-print sp${i + 1} ${caps[i] ? "pola" : ""}`}>
-            <img src={src} alt="" loading="lazy" decoding="async" />
-            {caps[i] && <figcaption>{caps[i]}</figcaption>}
-          </figure>
-        ))}
-        <div className="snap-shade" />
-        <div className="intro-linen" />
-        <div className="intro-leak" />
-      </div>
+      {/* the opening scene's look: prints on light blush paper with spring blooms between them */}
+      <PaperBackdrop seed="snap" captions={caps} />
+      <SectionButterflies id="snap" perch=".snap-title, .snap-eyebrow, .sac-title, .snap-colhead h3, .sac-qr img" count={3} />
 
       <div className="snap-inner">
         <header className="snap-head reveal">
           {snap?.eyebrow !== "" && <p className="snap-eyebrow">{snap?.eyebrow ?? "Snap & Share"}</p>}
           <h2 className="snap-title">{snap?.title || "Capture the Moments"}</h2>
           {snap?.intro && <p className="snap-intro">{snap.intro}</p>}
+          {wedding.hashtag && (
+            <button type="button" className="snap-hashtag" onClick={async () => (await copyText(wedding.hashtag)) && toast.show("Hashtag copied")}
+              aria-label={`Copy the hashtag ${wedding.hashtag}`}>
+              <span>{wedding.hashtag}</span>
+              <small><IconCopy width={12} height={12} /> Tap to copy</small>
+            </button>
+          )}
         </header>
+
+        {/* the shared event album: scan the QR, or open the link and enter the code */}
+        {album && (album.url || album.qr) && (
+          <div className="snap-album-card reveal d1">
+            <span className="sac-seal" aria-hidden><Monogram /></span>
+            <p className="sac-eyebrow">{wedding.hashtag || "Shared album"}</p>
+            <h3 className="sac-title">{album.title || "Our Event Album"}</h3>
+            {album.text && <p className="sac-text">{album.text}</p>}
+            <div className="sac-body">
+              {album.qr && (
+                <figure className="sac-qr">
+                  <img src={album.qr} alt={`QR code: ${album.title || "event album"}`} loading="lazy" decoding="async" />
+                  <a className="snap-link" href={album.qr} download="Event-Album-QR.png">{Icons.download} Save QR</a>
+                </figure>
+              )}
+              <div className="sac-side">
+                {album.code && (
+                  <button type="button" className="sac-code" onClick={async () => (await copyText(album.code)) && toast.show("Album code copied")}
+                    aria-label={`Copy the album code ${album.code}`}>
+                    <small>Album code</small>
+                    <span>{album.code}</span>
+                    <i><IconCopy width={12} height={12} /> Tap to copy</i>
+                  </button>
+                )}
+                {album.url && (
+                  <a className="sac-btn" href={album.url} target="_blank" rel="noopener noreferrer">
+                    {album.button || "Open the Album"}
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </a>
+                )}
+                <p className="sac-how">Scan the QR code, or open the album and enter the code.</p>
+              </div>
+            </div>
+          </div>
+        )}
 
         <div className={`snap-panel reveal d1 ${parts.length === 2 ? "is-two" : parts.length === 1 ? "is-one" : ""}`}>
           <span className="snap-seal" aria-hidden><Monogram /></span>
@@ -232,6 +267,12 @@ export default function SnapShare() {
             </div>
           )}
         </div>
+
+        {(snap?.outro ?? []).filter(Boolean).length > 0 && (
+          <div className="snap-outro reveal">
+            {(snap?.outro ?? []).filter(Boolean).map((line, i) => <p key={i}>{line}</p>)}
+          </div>
+        )}
       </div>
       {result && createPortal(
         <div className="snap-done-wrap" onClick={() => setResult(null)}>

@@ -5,6 +5,7 @@
 import { siteEntourage, customGroups, type Group as GroupKey } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
+import SectionButterflies from "./SectionButterflies";
 
 type Col = { title?: string; names: string[] };
 
@@ -113,13 +114,19 @@ export default function Entourage() {
   const crew = (wedding.crew ?? []).map((c) => ({ ...c, people: (c.people ?? []).filter((p) => p.name?.trim()) })).filter((c) => c.people.length);
 
   // bearers: Bible, Ring, Coin first (in that order), then any other bearer title
-  const bearerTitles = [...new Set([...BEARER_ORDER, ...g.bearers.map((m) => m.sub ?? "Bearer")])];
+  const bearerTitles = [...new Set([...g.bearers.map((m) => m.sub ?? "Bearer"), ...BEARER_ORDER])]; // in invite order
   const bearers: Col[] = bearerTitles.map((t) => ({ title: t, names: g.bearers.filter((m) => (m.sub ?? "Bearer") === t).map((m) => m.invite.name) }));
-  const extra = customGroups(g.custom, wedding.customRoles).map((c) => ({ title: c.label, names: c.members.map((m) => m.invite.name) }));
+  const custom = customGroups(g.custom, wedding.customRoles).map((c) => ({ title: c.label, names: c.members.map((m) => m.invite.name) }));
+  // the officiant opens the entourage and family representatives follow the parents; other custom roles come last
+  const isLead = (t: string) => /officiat|minister|priest|pastor/i.test(t);
+  const isFamily = (t: string) => /representative/i.test(t);
+  const lead = custom.filter((c) => isLead(c.title));
+  const family = custom.filter((c) => isFamily(c.title));
+  const extra = custom.filter((c) => !isLead(c.title) && !isFamily(c.title));
   const chunks = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
   return (
-    <section id="entourage" className="sec-dark">
+    <section id="entourage" className="sec-dark ent-garden">
       <div className="ent-hero">
         <div className="bg-photo kenburns"><Photo name="entourage" alt="" /></div>
         <div className="shade" />
@@ -131,14 +138,16 @@ export default function Entourage() {
             {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
           </header>
 
+          {lead.map((c) => <Single key={c.title} col={c} />)}
           {/* "Family of the Groom" when the roles say family, else "Parents of the Groom" */}
           <Pair left={{ title: `${familyWord("parentsGroom")} of the Groom`, names: names("parentsGroom") }} right={{ title: `${familyWord("parentsBride")} of the Bride`, names: names("parentsBride") }} />
+          {family.map((c) => <Single key={c.title} col={c} />)}
           <Sponsors title="Principal Sponsors" people={[...g.ninongs.map((m) => ({ m, female: false })), ...g.ninangs.map((m) => ({ m, female: true }))]
             .sort((a, b) => a.m.index - b.m.index).map(({ m, female }) => ({ name: m.invite.name, female }))} />
           <Trio cols={[
+            { title: "Cord Sponsors", names: names("cordSponsors") },
             { title: "Candle Sponsors", names: names("candleSponsors") },
             { title: "Veil Sponsors", names: names("veilSponsors") },
-            { title: "Cord Sponsors", names: names("cordSponsors") },
           ]} />
           <Pair left={{ title: "Best Man", names: names("bestMan") }} right={{ title: g.maidOfHonor.some((m) => /matron/i.test(m.invite.role)) ? "Matron of Honor" : "Maid of Honor", names: names("maidOfHonor") }} />
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaids", names: names("brideSquad") }} />
@@ -148,6 +157,10 @@ export default function Entourage() {
           {crew.map((c) => <Crew key={c.title} title={c.title} people={c.people} />)}
         </div>
       </div>
+      {/* soft blooms on the garden-green backdrop, and butterflies that settle on the headings */}
+      <span className="ent-bloom eb-l" aria-hidden><img src="/decoration/flowers/f7.webp" alt="" loading="lazy" /><img src="/decoration/flowers/f3.webp" alt="" loading="lazy" /></span>
+      <span className="ent-bloom eb-r" aria-hidden><img src="/decoration/flowers/f11.webp" alt="" loading="lazy" /><img src="/decoration/flowers/f14.webp" alt="" loading="lazy" /></span>
+      <SectionButterflies id="entourage" perch=".ent-heading, .ent-role, .ent-families" count={4} />
     </section>
   );
 }

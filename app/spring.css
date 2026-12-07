@@ -1,0 +1,650 @@
+/* ─────────────────────────────────────────────────────────────
+   Spring garden look for Daniel & Rhose (loaded after globals.css, so it wins over the template's beige & gold).
+   Palette: warm white paper, blush and dusty rose, deep sage ink, with lavender, powder blue and butter yellow
+   from the wildflowers.
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --ivory: #fdf9f7;
+  --cream: #f8eef0;
+  --sand: #f1dfe4;
+  --paper: #ffffff;
+  --ink: #3e4a3a;
+  --ink-soft: #5b6855;
+  --muted: #8d9688;
+  --gold: #c89aa6;
+  --gold-soft: #f2d3dc;
+  --gold-grad: linear-gradient(120deg, #b8697f 0%, #f7dbe2 45%, #c27b90 100%);
+  --brown: #56664c;
+  --brown-2: #46543e;
+  --olive: #e9c4ce;
+  --olive-dark: #c27b90;
+  --emerald: #7f9a72;
+  --blush: #f3d9df;
+  --blush-soft: #fdf5f7;
+  --rose: #e7b7c4;
+  --wine: #b0627a;
+  --sage: #b9c9a7;
+  --olive-green: #7d8f75;
+  --lavender: #c9b8e6;
+  --sky: #bcd4ec;
+  --butter: #f6e3a1;
+  --line: rgba(86, 102, 76, 0.18);
+  --btn-grad: linear-gradient(180deg, #d395a6 0%, #c27b90 52%, #ab667b 100%);
+  --btn-grad-hover: linear-gradient(180deg, #dca1b1 0%, #c9869a 52%, #b46f84 100%);
+  --btn-ring: inset 0 0 0 1px rgba(255, 246, 248, .5), inset 0 1px 0 rgba(255, 255, 255, .3);
+  --btn-shadow: 0 12px 24px -12px rgba(150, 80, 100, .6);
+  --warm-filter: saturate(1.02) brightness(1.01);
+}
+
+/* ─── Opening: the photo collage on light spring paper, with blooms scattered among the prints ─── */
+.intro { color: var(--wine); }
+.intro-bg { background: radial-gradient(ellipse 90% 80% at 50% 45%, #fffafb 0%, #fbeef1 55%, #f3e3ea 100%); }
+/* a soft blush veil over the prints, clearer at the edges, so the names and the envelope stand out */
+.intro-shade {
+  background:
+    radial-gradient(ellipse 36% 50% at 50% 50%, rgba(255, 250, 251, .9) 0%, rgba(255, 250, 251, .72) 55%, rgba(255, 250, 251, 0) 100%),
+    radial-gradient(ellipse at center, rgba(253, 241, 244, .35) 30%, rgba(246, 226, 233, .5) 100%);
+}
+@media (max-width: 759px) {
+  .intro-shade {
+    background: linear-gradient(180deg, rgba(255, 250, 251, .2) 0%, rgba(255, 250, 251, .8) 22%, rgba(255, 250, 251, .84) 74%, rgba(255, 250, 251, .25) 100%);
+  }
+}
+.intro-linen { opacity: .18; mix-blend-mode: multiply; }
+.intro-leak { background: radial-gradient(circle, rgba(255, 236, 242, .6), transparent 60%); }
+/* prints on light paper: their own colours, a soft rose shadow */
+.cl { box-shadow: 0 1px 1px rgba(120, 70, 90, .12), 0 10px 18px rgba(150, 90, 110, .18), 0 24px 44px rgba(150, 90, 110, .14); }
+.cl img { filter: saturate(1.02) brightness(1.02); }
+.cl figcaption { color: var(--wine); }
+.tape { background: linear-gradient(180deg, rgba(248, 214, 224, .85), rgba(240, 196, 210, .78)); }
+.stage-ready .collage, .stage-leaving .collage { filter: blur(3px) brightness(1.03) saturate(.85); opacity: .75; }
+/* the blooms between the prints (components/GhostFlowers.tsx): clear and bright here, under the names and envelope */
+.intro .intro-flowers { z-index: 1; }
+.intro-flowers .ghost { opacity: .95; mix-blend-mode: normal; filter: drop-shadow(0 6px 8px rgba(150, 90, 110, .22)); }
+.stage-ready .intro-flowers, .stage-leaving .intro-flowers { filter: blur(2px); opacity: .7; transition: filter 1.4s ease, opacity 1s ease; }
+.stage-leaving .intro-flowers { opacity: 0; transition-delay: 2.3s; }
+/* floating petals instead of golden dust */
+.intro-dust span { border-radius: 60% 0 60% 0; background: linear-gradient(135deg, #fff 0%, #f8cfd9 60%, #f0a9bb 100%); box-shadow: none; }
+/* words in dusty rose and sage on the light paper */
+.intro-eyebrow { color: var(--ink-soft); font-weight: 600; }
+.intro-names { color: var(--wine); text-shadow: none; }
+.intro-names:has(.couple-name) { filter: drop-shadow(0 0 14px rgba(255, 250, 251, .95)) drop-shadow(0 0 4px rgba(255, 250, 251, .9)); }
+.intro-date { color: var(--ink); text-shadow: 0 0 12px rgba(255, 250, 251, .95); }
+.intro-date i { background: var(--rose); }
+.intro-hint { color: var(--wine); background: rgba(255, 250, 251, .78); border-color: rgba(194, 123, 144, .35); box-shadow: 0 8px 20px -12px rgba(150, 90, 110, .45); }
+.hint-dot { background: var(--rose); }
+/* "68 days to go": white, with a soft rose glow behind it so it reads on the light paper */
+.intro-count, .intro-count b { color: #fff; text-shadow: 0 1px 2px rgba(120, 50, 75, .55), 0 0 14px rgba(176, 98, 122, .75), 0 0 28px rgba(176, 98, 122, .45); }
+.intro-count::before { background: linear-gradient(90deg, transparent, #fff); box-shadow: 0 0 6px rgba(176, 98, 122, .7); }
+.intro-count::after { background: linear-gradient(90deg, #fff, transparent); box-shadow: 0 0 6px rgba(176, 98, 122, .7); }
+.env::before { background: radial-gradient(closest-side, rgba(255, 255, 255, .5), rgba(248, 214, 224, .2) 55%, transparent); }
+/* envelope: blush paper, the sweet-pea spray over its left corner */
+.env-deco { left: -14%; bottom: -16%; width: 40%; filter: drop-shadow(0 8px 10px rgba(120, 70, 85, .3)) drop-shadow(0 1px 2px rgba(120, 70, 85, .25)); }
+.env-deco img { rotate: -18deg; }
+@media (max-width: 759px) { .env-deco { left: -9%; bottom: -12%; width: 38%; } }
+
+/* the "View Invitation" button */
+.intro-cta {
+  background: linear-gradient(180deg, #fffafb 0%, #fbe9ee 100%); color: #a85872;
+  box-shadow: inset 0 0 0 3px #fffafb, inset 0 0 0 4px rgba(194, 123, 144, .3), 0 0 0 6px rgba(255, 255, 255, .16), 0 16px 36px rgba(120, 60, 85, .35);
+}
+.intro-cta-arrow { background: linear-gradient(180deg, #d899aa, #b8697f); color: #fff; box-shadow: 0 3px 8px rgba(150, 80, 100, .4); }
+@keyframes ctaGlow { 50% { box-shadow: inset 0 0 0 3px #fffafb, inset 0 0 0 4px rgba(194, 123, 144, .3), 0 0 0 11px rgba(255, 255, 255, .12), 0 16px 36px rgba(120, 60, 85, .35); } }
+
+/* ─── Hero: the photo under a spring dusk — blush at the top, rose and lavender deepening toward the names ─── */
+.hero-bg { background: #6e4a5c; }
+.hero .shade {
+  background:
+    linear-gradient(180deg, rgba(60, 36, 48, .38) 0%, rgba(60, 36, 48, 0) 16%),
+    linear-gradient(180deg, rgba(196, 128, 152, 0) 24%, rgba(186, 118, 144, .38) 44%, rgba(150, 92, 124, .72) 64%, rgba(112, 70, 100, .88) 84%, rgba(72, 44, 64, .95) 100%);
+}
+/* a pastel glow: blush light from one side, lavender from the other */
+.hero .shade::before {
+  background:
+    radial-gradient(60% 50% at 0% 30%, rgba(243, 157, 184, .32), transparent 70%),
+    radial-gradient(60% 50% at 100% 40%, rgba(185, 155, 224, .3), transparent 70%);
+  mix-blend-mode: soft-light;
+}
+@media (min-width: 900px) {
+  .hero .shade {
+    background:
+      linear-gradient(180deg, rgba(60, 36, 48, .38) 0%, rgba(60, 36, 48, 0) 16%),
+      radial-gradient(70% 75% at 50% 78%, rgba(130, 80, 110, .7) 0%, rgba(150, 92, 124, .32) 55%, transparent 80%),
+      linear-gradient(180deg, rgba(186, 118, 144, 0) 35%, rgba(150, 92, 124, .38) 65%, rgba(72, 44, 64, .88) 100%);
+  }
+}
+.hero-eyebrow { color: #fde7ee; }
+.hero-date::before { background: linear-gradient(90deg, #f6e38c, #f39db8, #b99be0); height: 2px; border-radius: 2px; width: 64px; }
+.hero-meta { color: #fbe3ea; }
+.hm-dot { color: #f39db8; }
+.countdown .unit + .unit::before { background: rgba(243, 157, 184, .5); }
+.countdown .num { color: #fff; }
+.countdown .lbl { color: #fbd6e1; }
+.hero-today { color: #fbd6e1; }
+.hero-btn {
+  border-color: rgba(255, 228, 236, .7); text-shadow: 0 1px 2px rgba(120, 60, 80, .45);
+  background: linear-gradient(180deg, #f2a9bd 0%, #db8aa2 55%, #e7a0b5 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 242, .6), 0 8px 22px rgba(110, 50, 80, .4), 0 1px 2px rgba(110, 50, 80, .3);
+}
+.hero-btn:focus-visible { outline-color: #fbd6e1; }
+.hero-dots i.on::after { background: #f6c9d6; }
+/* spring blooms tucked into the four corners of the photo, swaying gently */
+.hero-corners { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.hc { position: absolute; width: clamp(120px, 17vw, 230px); aspect-ratio: 1; }
+.hc img { position: absolute; height: auto; filter: drop-shadow(0 8px 12px rgba(60, 30, 50, .35)); animation: bloomSway 8s ease-in-out infinite alternate; }
+.hc-tl { left: -38px; top: 54px; }
+.hc-tr { right: -38px; top: 54px; }
+.hc-bl { left: -38px; bottom: -34px; }
+.hc-br { right: -38px; bottom: -34px; }
+@keyframes bloomSway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@media (max-width: 759px) {
+  .hc { width: 112px; }
+  .hc-tl, .hc-tr { top: 46px; }
+  .hc-tl, .hc-bl { left: -30px; } .hc-tr, .hc-br { right: -30px; }
+  .hc-bl, .hc-br { bottom: -30px; }
+}
+@media (prefers-reduced-motion: reduce) { .hc img { animation: none; } }
+
+/* the couple's lettering: the dusty-rose artwork is 1400 × 332 */
+.couple-name-mask { aspect-ratio: 1400 / 332; }
+
+/* SectionDeco (components/SectionDeco.tsx): a soft blush & lilac wash and a fine rose frame */
+.sdeco-wash { background: radial-gradient(45% 35% at 10% 10%, rgba(243, 201, 211, .35), transparent 70%), radial-gradient(45% 35% at 90% 90%, rgba(201, 184, 230, .25), transparent 70%); }
+.sdeco-frame { border-color: rgba(194, 123, 144, .28); outline-color: rgba(194, 123, 144, .12); }
+
+/* ─── Ghost flowers (components/GhostFlowers.tsx): faint blooms scattered at random through every section ─── */
+.ghost-wrap { position: relative; }
+.ghost-flowers { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
+.ghost {
+  position: absolute; width: var(--gs); aspect-ratio: 1; translate: -50% -50%;
+  opacity: var(--go); filter: blur(var(--gb)) saturate(.75); mix-blend-mode: multiply;
+  animation: ghostDrift var(--gd) ease-in-out var(--gdl) infinite alternate;
+}
+.ghost img { width: 100%; height: 100%; object-fit: contain; rotate: var(--gr); }
+/* on the dark sections (Our Story, the film) they glow softly instead of darkening */
+.ghost-dark .ghost { mix-blend-mode: screen; filter: blur(var(--gb)) saturate(.6) brightness(1.1); }
+@keyframes ghostDrift {
+  from { transform: translate(0, 0) rotate(-6deg); }
+  to { transform: translate(var(--gx), var(--gy)) rotate(8deg); }
+}
+@media (prefers-reduced-motion: reduce) { .ghost { animation: none; } }
+
+/* ─── Wedding Day Timeline: a spring garden path — watercolour blooms on a sage vine, flat motif pastels, no icons ─── */
+.schedule-title { margin-top: 8px; }
+.schedule-intro { max-width: 600px; margin: 16px auto 0; }
+/* one flat motif pastel per moment: a light wash for the card, a deep shade for its time and accents */
+.tone-0 { --tl-bg: #fdeaf0; --tl: #b0627a; }   /* rose pink */
+.tone-1 { --tl-bg: #f1eafb; --tl: #7a5fb2; }   /* lavender */
+.tone-2 { --tl-bg: #e9f1fc; --tl: #4f73a8; }   /* powder blue */
+.tone-3 { --tl-bg: #fdf6d8; --tl: #94761a; }   /* butter yellow */
+.tone-4 { --tl-bg: #feece0; --tl: #b8602f; }   /* peach */
+.tl2 { --badge: 74px; }
+@media (max-width: 759px) { .tl2 { --badge: 62px; } }
+.tl2-line { width: 2px; background: #dfe8d9; }
+.tl2-fill { background: #8fa784; box-shadow: none; }
+
+/* the bloom: closed and pale until the vine reaches it, then it opens to full colour with a soft ring */
+.tl2-badge.tl-bloom { background: #fff; border: 1px solid #dfe8d9; box-shadow: 0 0 0 5px var(--ivory); color: var(--tl); }
+.tl-bloom img { width: 112%; height: auto; max-width: none; filter: grayscale(.85) opacity(.55); scale: .8; rotate: -12deg;
+  transition: filter .8s ease, scale 1s cubic-bezier(.34, 1.6, .5, 1), rotate 1s var(--ease); }
+.tl2-item.lit .tl2-badge.tl-bloom { background: var(--tl-bg); border-color: var(--tl); box-shadow: 0 0 0 5px var(--ivory), 0 0 0 6px color-mix(in srgb, var(--tl) 35%, transparent); }
+.tl2-item.lit .tl-bloom img { filter: drop-shadow(0 4px 6px rgba(120, 70, 90, .25)); scale: 1; rotate: 0deg; }
+.tl2-item.lit .tl2-badge::after { border-color: var(--tl); }
+
+/* the card: a flat pastel wash, the time large in the moment's colour, a fine leaf-tip rule under the label */
+.tl2-card { background: var(--tl-bg); border: 0; border-radius: 14px; box-shadow: none; padding: 16px 20px 18px; }
+.tl2-card::before { display: none; }
+.tl2-item.on .tl2-card, .tl2-item.lit .tl2-card { box-shadow: 0 16px 30px -26px rgba(120, 70, 90, .55); border-color: transparent; }
+.tl2-time { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 4.6vw, 1.5rem); color: var(--tl); }
+.tl2-label { position: relative; padding-bottom: 8px; color: var(--ink); }
+.tl2-label::after { content: ""; position: absolute; left: 0; bottom: 0; width: 34px; height: 2px; border-radius: 2px; background: var(--tl); opacity: .5; }
+@media (min-width: 760px) { .tl2-item.is-l .tl2-label::after { left: auto; right: 0; } }
+.tl2-place { margin-top: 8px; color: var(--ink-soft); }
+.tl2-place svg { color: var(--tl); }
+.tl2-note { margin-top: 8px; font-size: .94rem; line-height: 1.6; color: var(--ink-soft); }
+
+/* cocktail-hour activities: white cards inside the wash, each with a dot in its own motif colour */
+.tl2-acts { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; text-align: left; }
+.tl2-act { display: grid; grid-template-columns: 12px 1fr; align-items: start; gap: 10px; padding: 10px 12px; border-radius: 10px; background: #fff; }
+.tl2-act-dot { width: 10px; height: 10px; margin-top: 4px; border-radius: 50%; background: var(--tl); box-shadow: 0 0 0 3px var(--tl-bg); }
+.tl2-act b { display: block; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+.tl2-act small { display: block; margin-top: 3px; font-family: var(--font-display); font-style: italic; font-size: .9rem; line-height: 1.45; color: var(--ink-soft); }
+@media (min-width: 760px) { .tl2-card:has(.tl2-acts) { max-width: 380px; } }
+@media (prefers-reduced-motion: reduce) { .tl-bloom img { transition: none; } }
+
+/* ─── FAQs: spring paper, answers keep their line breaks, closing note ─── */
+.reminders {
+  background:
+    radial-gradient(60% 40% at 12% 8%, rgba(243, 201, 211, .5), transparent 70%),
+    radial-gradient(50% 35% at 92% 38%, rgba(201, 184, 230, .32), transparent 70%),
+    radial-gradient(70% 45% at 30% 100%, rgba(188, 212, 236, .38), transparent 70%),
+    linear-gradient(180deg, #fdf9f7 0%, #f9f0f2 55%, #fdf9f7 100%);
+}
+.gr-item-text { white-space: pre-line; }
+.gr-outro {
+  max-width: 620px; margin: clamp(36px, 6vw, 52px) auto 0; text-align: center;
+  font-family: var(--font-display); font-style: italic; font-size: clamp(1.05rem, 3.8vw, 1.2rem); line-height: 1.8; color: var(--wine);
+}
+
+/* ─── Our Story: a photo-booth strip beside the story, on a spring watercolour wash ─── */
+.story-booth {
+  overflow: hidden; isolation: isolate; color: var(--ink);
+  background:
+    radial-gradient(42% 32% at 8% 12%, rgba(243, 157, 184, .32), transparent 70%),
+    radial-gradient(40% 30% at 94% 18%, rgba(185, 155, 224, .3), transparent 70%),
+    radial-gradient(38% 28% at 88% 92%, rgba(169, 198, 238, .32), transparent 70%),
+    radial-gradient(34% 26% at 12% 88%, rgba(246, 227, 140, .3), transparent 70%),
+    linear-gradient(180deg, #fffafb 0%, #fbf1f5 50%, #f7f2fb 100%);
+}
+.story-booth .sec-head { margin-bottom: clamp(30px, 5vw, 48px); }
+.sb-title { font-family: var(--font-script); font-weight: 400; font-size: clamp(3.4rem, 12vw, 5rem); line-height: 1.05; color: var(--wine); }
+.sb-title::after { content: ""; display: block; width: 90px; height: 2px; margin: 12px auto 0; border-radius: 2px; background: linear-gradient(90deg, #f6e38c, #f39db8, #b99be0, #a9c6ee); }
+.sb-intro { margin-top: 14px; color: var(--ink-soft); }
+.sb-grid { display: grid; grid-template-columns: minmax(200px, 270px) 1fr; align-items: center; gap: clamp(44px, 7vw, 90px); max-width: 880px; margin: 0 auto; }
+.sb-no-strip { grid-template-columns: 1fr; max-width: 640px; }
+
+/* the strip: cream card stock, embossed border, pink washi tape and two blooms tucked against it */
+.sb-strip {
+  --tilt: -4deg; position: relative; margin: 0; justify-self: center; width: 100%; padding: 14px 14px 46px; display: grid; gap: 12px;
+  background: linear-gradient(170deg, #fffdf9 0%, #f6efe6 100%);
+  box-shadow: inset 0 0 0 6px #fffdf9, inset 0 0 0 7px rgba(194, 123, 144, .3), 0 2px 3px rgba(120, 70, 90, .12), 0 30px 50px -20px rgba(150, 90, 110, .45);
+  rotate: var(--tilt);
+}
+.sb-strip::after { /* the photo booth's little stamp at the bottom */
+  content: "♡  2019 – 2027  ♡"; position: absolute; left: 0; right: 0; bottom: 14px; text-align: center;
+  font-family: var(--font-display); font-style: italic; font-size: .72rem; letter-spacing: .22em; color: var(--wine); opacity: .8;
+}
+.sb-tape { position: absolute; z-index: 2; top: -12px; left: 50%; width: 46%; height: 24px; translate: -50% 0; rotate: 3deg;
+  background: linear-gradient(180deg, rgba(248, 205, 218, .9), rgba(240, 186, 203, .85));
+  -webkit-mask: linear-gradient(90deg, transparent 0 2px, #000 2px calc(100% - 2px), transparent 0); box-shadow: 0 1px 2px rgba(120, 70, 90, .15); }
+.sb-bloom { position: absolute; z-index: 2; width: 74px; height: auto; pointer-events: none; filter: drop-shadow(0 6px 8px rgba(120, 70, 90, .25)); }
+.sb-bloom-1 { right: -34px; bottom: 26px; rotate: 18deg; }
+.sb-bloom-2 { right: -10px; bottom: -8px; width: 48px; rotate: -24deg; }
+.sb-strip.reveal { transform: translateY(40px) rotate(6deg); }
+.sb-strip.reveal.in { transform: none; transition-duration: 1.4s; }
+.sb-shot { position: relative; display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: #efe6e9; }
+.sb-shot img { object-fit: cover; filter: saturate(1.02); }
+
+/* the words: a fine vine down the side, a bud for each chapter */
+.sb-text { position: relative; display: grid; gap: 26px; padding-left: 30px; }
+.sb-text::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, transparent, rgba(194, 123, 144, .55) 8%, rgba(185, 155, 224, .55) 92%, transparent); }
+.sb-chapter { position: relative; }
+.sb-bud { position: absolute; left: -30px; top: 6px; width: 15px; height: 15px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: radial-gradient(circle at 40% 40%, #fbd6e1, #e89ab0); box-shadow: 0 0 0 3px #fff, 0 3px 8px rgba(150, 90, 110, .3); }
+.sb-chapter:nth-child(2) .sb-bud { background: radial-gradient(circle at 40% 40%, #ece2fb, #b99be0); }
+.sb-chapter:nth-child(3) .sb-bud { background: radial-gradient(circle at 40% 40%, #e3eefb, #a9c6ee); }
+.sb-chapter:nth-child(4) .sb-bud { background: radial-gradient(circle at 40% 40%, #fdf5d2, #f0d36b); }
+.sb-ch-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 6px; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.15rem, 4vw, 1.35rem); letter-spacing: .02em; color: var(--ink); }
+.sb-when { font-family: var(--font-script); font-size: 1.45em; line-height: 1; color: var(--wine); }
+.sb-p { margin: 0; font-size: clamp(1rem, 3.6vw, 1.06rem); line-height: 1.9; color: var(--ink-soft); text-wrap: pretty; }
+.sb-sign { display: grid; justify-items: center; gap: 10px; margin-top: clamp(44px, 7vw, 64px); text-align: center; }
+.sb-with { font-size: .72rem; letter-spacing: .4em; text-transform: uppercase; color: var(--ink-soft); }
+.sb-names .couple-name { width: min(78vw, 360px); }
+@media (max-width: 759px) {
+  .sb-grid { grid-template-columns: 1fr; gap: 48px; }
+  .sb-strip { width: min(62vw, 240px); }
+  .sb-bloom-1 { width: 60px; right: -30px; }
+}
+
+/* ─── Footer: light blush paper, rose lettering, blooms in the top corners ─── */
+.footer {
+  color: var(--ink);
+  background:
+    radial-gradient(40% 50% at 0% 0%, rgba(243, 157, 184, .22), transparent 70%),
+    radial-gradient(40% 50% at 100% 0%, rgba(185, 155, 224, .2), transparent 70%),
+    linear-gradient(180deg, #fffafb 0%, #fbeef2 100%);
+  border-top: 1px solid rgba(194, 123, 144, .18);
+}
+.footer::before { opacity: 0; }
+.footer-bloom { position: absolute; top: -18px; z-index: 1; width: clamp(120px, 16vw, 200px); aspect-ratio: 1; pointer-events: none; }
+.footer-bloom img { position: absolute; height: auto; filter: drop-shadow(0 8px 12px rgba(150, 90, 110, .25)); animation: bloomSway 9s ease-in-out infinite alternate; }
+.footer-bloom img:first-child { width: 64%; top: 0; }
+.footer-bloom img:last-child { width: 40%; top: 46%; animation-delay: -3s; }
+.fb-l { left: -30px; } .fb-l img:first-child { left: 0; rotate: 14deg; } .fb-l img:last-child { left: 46%; rotate: -20deg; }
+.fb-r { right: -30px; } .fb-r img:first-child { right: 0; rotate: -14deg; } .fb-r img:last-child { right: 46%; rotate: 20deg; }
+@media (max-width: 759px) { .footer-bloom { width: 104px; left: auto; } .fb-l { left: -26px; } .fb-r { right: -26px; } }
+.footer-seal { border-color: rgba(194, 123, 144, .45); background: #fff; box-shadow: 0 0 0 5px #fffafb, 0 0 0 6px rgba(194, 123, 144, .25), 0 14px 30px -16px rgba(150, 90, 110, .5); }
+.footer .monogram { color: var(--wine); }
+.footer-thanks { margin-top: 18px; font-family: var(--font-display); font-style: italic; font-size: clamp(.95rem, 3.6vw, 1.08rem); color: var(--ink-soft); }
+.footer-names { margin-top: 8px; display: flex; justify-content: center; }
+.footer-names .couple-name { width: min(80vw, 380px); }
+.footer-date { color: var(--ink-soft); }
+.footer-date i { background: var(--rose); }
+.footer-hash { color: var(--wine); }
+.footer-links { border-top-color: rgba(194, 123, 144, .25); }
+.footer-links a { color: var(--ink-soft); }
+.footer-links a:hover { color: var(--wine); }
+.footer-links a + a::before { background: rgba(194, 123, 144, .6); }
+.footer-links a:focus-visible, .to-top:focus-visible, .footer-credit a:focus-visible { outline-color: var(--rose); }
+.footer .to-top { color: var(--wine); border-color: rgba(194, 123, 144, .45); }
+.footer .to-top:hover { background: var(--olive-dark); border-color: var(--olive-dark); color: #fff; }
+.footer-bottom { background: #f7e4ea; border-top-color: rgba(194, 123, 144, .2); }
+.footer-love { color: var(--muted); }
+.footer-credit { color: var(--ink-soft); }
+.footer-credit i { background: rgba(194, 123, 144, .6); }
+.footer-credit a { color: var(--wine); border-bottom-color: rgba(176, 98, 122, .35); }
+.footer-credit a:hover { color: var(--olive-dark); border-bottom-color: var(--olive-dark); }
+
+/* ─── Butterflies: tiny, delicate spring species (components/ButterflyArt.tsx) ─── */
+.bfly { width: 40px; height: 26px; margin: -13px 0 0 -20px; filter: drop-shadow(0 8px 5px rgba(60, 50, 60, .2)) drop-shadow(0 1px 1px rgba(60, 50, 60, .25)); }
+.bfly.is-resting { filter: drop-shadow(0 2px 2px rgba(60, 50, 60, .28)); }
+.bfly .bf-body { top: -12%; width: 7%; }
+
+/* ─── What to Wear (components/DressCode.tsx): open attire cards with painted palettes ─── */
+.dress-kind::before { background: linear-gradient(90deg, transparent, rgba(194, 123, 144, .55)); }
+.dress-kind::after { background: linear-gradient(90deg, rgba(194, 123, 144, .55), transparent); }
+.attire-hl { color: var(--wine); font-weight: 600; }
+.attire-cards { display: grid; gap: clamp(28px, 5vw, 44px); max-width: 860px; margin: clamp(34px, 6vw, 48px) auto 0; }
+.attire-card {
+  position: relative; padding: clamp(30px, 6vw, 48px) clamp(18px, 5vw, 48px) clamp(32px, 6vw, 46px); text-align: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 251, 252, .9));
+  border: 1px solid rgba(194, 123, 144, .26); border-radius: 6px;
+  box-shadow: 0 26px 50px -34px rgba(120, 70, 90, .45);
+}
+.attire-card::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(194, 123, 144, .14); border-radius: 3px; pointer-events: none; }
+.ac-orn { display: block; width: 46px; height: 12px; margin: 0 auto 10px; background: radial-gradient(circle, var(--rose) 0 3px, transparent 3.5px) center / 12px 12px repeat-x; opacity: .9; }
+.ac-title { font-family: var(--font-script); font-weight: 400; font-size: clamp(2.3rem, 8.5vw, 3.2rem); line-height: 1.1; color: var(--wine); }
+.ac-intro { max-width: 32em; margin: 12px auto 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1rem, 3.6vw, 1.12rem); line-height: 1.65; color: var(--ink-soft); }
+
+.ac-pics { display: grid; gap: clamp(10px, 3vw, 24px); margin: clamp(22px, 5vw, 32px) auto 0; justify-content: center; }
+.ac-pic { margin: 0; }
+.ac-pic img { display: block; width: 100%; height: auto; margin: 0 auto; filter: drop-shadow(0 14px 16px rgba(120, 70, 90, .16)); }
+.attire-card:not(.has-pair) .ac-pic img { width: min(100%, 380px); }
+.has-pair .ac-pics { grid-template-columns: 1fr 1fr; }
+.ac-pic figcaption { margin-top: 8px; font-family: var(--font-display); font-size: .72rem; letter-spacing: .3em; text-transform: uppercase; color: var(--ink-soft); }
+@media (max-width: 640px) { .has-pair .ac-pics { grid-template-columns: 1fr; } }
+
+.attire-card .attire { max-width: 560px; margin: clamp(22px, 5vw, 30px) auto 0; text-align: center; }
+.attire-card .attire h4 { color: var(--wine); }
+.attire-card .attire-sep { background: linear-gradient(180deg, transparent, rgba(194, 123, 144, .5), transparent); }
+
+.ac-palette { display: grid; justify-items: center; gap: 12px; margin-top: clamp(24px, 5vw, 32px); padding-top: 22px; border-top: 1px solid rgba(194, 123, 144, .2); }
+.ac-palette small { color: var(--muted); font-family: var(--font-display); font-size: .68rem; letter-spacing: .3em; text-transform: uppercase; }
+
+/* plain colour circles, each with its name beneath, in an even grid: 6 in a row on computers, 3 + 3 on phones */
+.paint { list-style: none; margin: 6px auto 0; padding: 0; display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 18px clamp(10px, 2.4vw, 18px); width: 100%; max-width: 560px; }
+.paint-n2 { --cols: 2; max-width: 240px; }
+.paint-n3 { --cols: 3; max-width: 340px; }
+.paint-n4 { --cols: 4; max-width: 440px; }
+.paint-n5 { --cols: 5; }
+@media (max-width: 640px) { .paint-n5, .paint-n6 { --cols: 3; max-width: 320px; } }
+.paint-swatch { display: grid; justify-items: center; gap: 10px; }
+.paint-dot { display: block; width: clamp(48px, 12vw, 64px); aspect-ratio: 1; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(0, 0, 0, .06); }
+.paint-name { font-family: var(--font-display); font-size: clamp(.6rem, 2.4vw, .68rem); letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); text-align: center; line-height: 1.3; }
+.reveal .paint-dot { opacity: 0; scale: .6; transition: opacity .5s ease, scale .6s var(--ease); transition-delay: calc(.3s + var(--i) * .08s); }
+.reveal.in .paint-dot { opacity: 1; scale: 1; }
+@media (prefers-reduced-motion: reduce) { .reveal .paint-dot { opacity: 1; scale: 1; transition: none; } }
+.ac-palette { width: 100%; }
+
+.ac-note { max-width: 34em; margin: clamp(22px, 5vw, 28px) auto 0; font-size: clamp(1rem, 3.6vw, 1.08rem); line-height: 1.8; color: var(--ink-soft); text-wrap: pretty; }
+.ac-closing { max-width: 30em; margin: 18px auto 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.08rem, 4vw, 1.22rem); line-height: 1.7; color: var(--wine); }
+
+/* ─── No brown anywhere: the template's remaining brown panels turn spring ─── */
+/* the menu (phones and desktop): blush pink paper, rose numbers and wine names; on phones the photo fades into the blush */
+.menu-panel { background: #fbe4eb; }
+.menu-panel::before { opacity: .25; mix-blend-mode: multiply; }
+.menu-eyebrow { color: var(--wine); }
+.menu li { border-bottom-color: rgba(176, 98, 122, .2); }
+.menu a { color: var(--ink); }
+.mn-num { color: var(--olive-dark); }
+.menu a:hover .mn-label, .menu a:focus-visible .mn-label { color: var(--wine); }
+.menu-foot { color: var(--ink-soft); }
+@media (max-width: 759px) {
+  .menu-photo::after { background: linear-gradient(180deg, rgba(120, 60, 80, .35) 0%, rgba(120, 60, 80, 0) 24%, rgba(251, 228, 235, 0) 52%, rgba(251, 228, 235, .75) 80%, #fbe4eb 100%); }
+  .menu-panel { background: #fbe4eb; }
+  .menu-photo-cap, .menu-photo-cap .monogram { color: var(--wine); text-shadow: 0 0 12px rgba(255, 255, 255, .8); }
+}
+/* photo tints: a hint of blush instead of a sepia wash */
+.sd-photo .shade::before { background: rgba(214, 150, 170, .1); mix-blend-mode: soft-light; }
+.ent-hero .shade { background: linear-gradient(180deg, rgba(62, 74, 55, .2) 0%, rgba(62, 74, 55, 0) 35%, rgba(86, 102, 76, .5) 62%, rgba(86, 102, 76, .88) 80%, var(--brown) 92%); }
+/* wishes wall: the drifting notes behind a sage veil */
+.wishes-veil { background: radial-gradient(70% 60% at 50% 50%, rgba(70, 84, 62, .92), rgba(86, 102, 76, .75) 60%, rgba(107, 123, 95, .5)); }
+@media (max-width: 759px) { .wishes-veil { background: radial-gradient(90% 55% at 50% 50%, rgba(70, 84, 62, .93), rgba(86, 102, 76, .78) 60%, rgba(107, 123, 95, .55)); } }
+.wishes-eyebrow { color: #f2c9d3; }
+/* thank-you note: frosted sage glass */
+/* thank-you note: the photo fades into blush; a white frosted card with a rose double frame, blooms on two corners */
+.thanks .shade { background: linear-gradient(180deg, rgba(120, 60, 80, .25) 0%, rgba(120, 60, 80, 0) 18%), linear-gradient(180deg, rgba(251, 228, 235, 0) 40%, rgba(251, 228, 235, .45) 66%, rgba(251, 228, 235, .85) 100%); }
+@media (min-width: 900px) { .thanks .shade { background: linear-gradient(90deg, rgba(251, 228, 235, 0) 35%, rgba(251, 228, 235, .5) 100%), linear-gradient(180deg, rgba(120, 60, 80, .25) 0%, rgba(120, 60, 80, 0) 18%); } }
+.thanks-inner { color: var(--ink); text-shadow: none; overflow: visible;
+  background: rgba(255, 252, 253, .86); border-color: rgba(194, 123, 144, .45);
+  box-shadow: 0 2px 3px rgba(120, 70, 90, .1), 0 34px 70px -24px rgba(120, 50, 75, .45); }
+.thanks-inner::before { border-color: rgba(194, 123, 144, .22); }
+.thanks-bloom { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(150, 90, 110, .28)); animation: bloomSway 9s ease-in-out infinite alternate; }
+.tb-1 { width: 92px; left: -34px; top: -38px; rotate: -14deg; }
+.tb-2 { width: 76px; right: -28px; bottom: -30px; rotate: 18deg; animation-delay: -4s; }
+.thanks-eyebrow { color: var(--olive-dark); }
+.thanks-eyebrow::before, .thanks-eyebrow::after { background: rgba(194, 123, 144, .55); }
+.thanks-script { color: var(--wine); text-shadow: none; }
+.thanks-sub { color: var(--ink); }
+.thanks-body { color: var(--ink-soft); }
+.thanks-with { color: var(--ink-soft); }
+.thanks-sign::before { background: var(--rose); box-shadow: 0 0 0 4px rgba(255, 252, 253, .95); }
+.thanks-sign::after { background: linear-gradient(90deg, transparent, rgba(194, 123, 144, .5) 30%, rgba(194, 123, 144, .5) 70%, transparent); }
+.thanks-names { display: flex; justify-content: center; margin-top: 4px; }
+.thanks-names .couple-name { width: min(70vw, 280px); }
+.thanks-seal { background: var(--olive-dark); box-shadow: 0 0 0 4px #fff, 0 0 0 5px rgba(194, 123, 144, .35), 0 10px 22px rgba(150, 80, 100, .35); }
+.thanks-seal .monogram { color: #fff; }
+@media (max-width: 759px) { .tb-1 { width: 72px; left: -18px; top: -30px; } .tb-2 { width: 60px; right: -14px; bottom: -22px; } }
+
+/* Snap & Share: the same light spring paper as the opening, prints in their own colours */
+.snap { color: var(--ink); background: radial-gradient(ellipse 90% 80% at 50% 45%, #fffafb 0%, #fbeef1 55%, #f3e3ea 100%); }
+.snap-print { box-shadow: 0 1px 1px rgba(120, 70, 90, .12), 0 10px 18px rgba(150, 90, 110, .18), 0 24px 44px rgba(150, 90, 110, .14); }
+.snap-print img { filter: saturate(1.02) brightness(1.02); }
+.snap-print figcaption { color: var(--wine); }
+.snap-shade { background: radial-gradient(ellipse 60% 62% at 50% 52%, rgba(255, 250, 251, .9) 0%, rgba(255, 250, 251, .7) 55%, rgba(255, 250, 251, .1) 100%); }
+@media (max-width: 759px) { .snap-shade { background: radial-gradient(ellipse 95% 70% at 50% 50%, rgba(255, 250, 251, .92) 0%, rgba(255, 250, 251, .8) 60%, rgba(255, 250, 251, .4) 100%); } }
+.snap-eyebrow { color: var(--ink-soft); font-weight: 600; }
+.snap-title { color: var(--wine); text-shadow: none; }
+.snap-intro { color: var(--ink-soft); }
+.snap-panel { box-shadow: 0 2px 3px rgba(120, 70, 90, .12), 0 30px 60px rgba(150, 90, 110, .3); outline-color: rgba(194, 123, 144, .25); }
+.snap-panel::before { border-color: rgba(194, 123, 144, .12); }
+.snap-seal { box-shadow: 0 0 0 4px #fcfbf7, 0 0 0 5px rgba(194, 123, 144, .3), 0 10px 22px rgba(120, 70, 90, .25); }
+
+/* personal letter: rose seal and buttons */
+.lm .rm-seal { background: radial-gradient(circle at 35% 30%, #e3a9b8, #b8697f); }
+.lm .lm-later { color: var(--wine); border-bottom-color: rgba(176, 98, 122, .3); }
+.letter .btn-gold:hover { background: linear-gradient(180deg, #dca1b1 0%, #c9869a 55%, #b46f84 100%); }
+.letter .btn-gold { background: linear-gradient(180deg, #d395a6 0%, #c27b90 55%, #ab667b 100%); color: #fff; border-color: #c98599; box-shadow: 0 12px 26px -10px rgba(150, 80, 100, .5), inset 0 0 0 3px #c27b90, inset 0 0 0 4px rgba(255, 230, 238, .55); }
+
+/* ─── Snap & Share: the hashtag, the couple's QR and the closing lines ─── */
+.snap-intro { max-width: 520px; }
+.snap-hashtag {
+  display: inline-grid; justify-items: center; gap: 4px; margin: 20px auto 0; padding: 12px 26px; cursor: pointer;
+  border: 1px dashed rgba(194, 123, 144, .55); border-radius: 999px; background: rgba(255, 255, 255, .7); color: var(--wine);
+  transition: background .3s, transform .3s var(--ease);
+}
+.snap-hashtag span { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 4.6vw, 1.45rem); letter-spacing: .03em; word-break: break-word; }
+.snap-hashtag small { display: inline-flex; align-items: center; gap: 5px; font-size: .62rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.snap-hashtag:hover { background: #fff; transform: translateY(-1px); }
+.snap-hashtag:focus-visible { outline: 2px solid var(--rose); outline-offset: 4px; }
+/* the event album: its own paper card — seal, title, the QR beside the album code and the link */
+.snap-album-card {
+  position: relative; max-width: 560px; margin: clamp(48px, 8vw, 64px) auto 0; padding: 44px clamp(20px, 5vw, 40px) 30px; text-align: center; color: var(--ink);
+  background: #fffdfb url("/textures/photo-paper.webp") 0 0 / 160px; border-radius: 6px;
+  box-shadow: 0 2px 3px rgba(120, 70, 90, .1), 0 30px 60px -20px rgba(150, 90, 110, .35); outline: 1px solid rgba(194, 123, 144, .3); outline-offset: -10px;
+}
+.snap-album-card::before { content: ""; position: absolute; inset: 15px; border: 1px solid rgba(194, 123, 144, .12); border-radius: 3px; pointer-events: none; }
+.sac-seal {
+  position: absolute; left: 50%; top: 0; translate: -50% -50%; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
+  background: var(--olive-dark); color: #fff; box-shadow: 0 0 0 4px #fffdfb, 0 0 0 5px rgba(194, 123, 144, .3), 0 10px 22px rgba(120, 70, 90, .25);
+}
+.sac-seal .monogram { font-size: 1.7rem; }
+.sac-eyebrow { font-family: var(--font-display); font-weight: 600; font-size: clamp(.78rem, 3vw, .9rem); letter-spacing: .08em; color: var(--wine); word-break: break-word; }
+.sac-title { margin-top: 4px; font-family: var(--font-script); font-weight: 400; font-size: clamp(2.2rem, 8vw, 2.8rem); line-height: 1.15; color: var(--wine); }
+.sac-text { max-width: 30em; margin: 8px auto 0; font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.65; color: var(--ink-soft); }
+.sac-body { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(18px, 5vw, 30px); margin-top: 24px; text-align: left; }
+.sac-qr { display: grid; justify-items: center; gap: 8px; margin: 0; }
+.sac-qr img { width: clamp(140px, 36vw, 170px); height: auto; padding: 8px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px rgba(194, 123, 144, .3), 0 14px 26px -16px rgba(150, 90, 110, .5); }
+.sac-side { display: grid; gap: 12px; justify-items: start; }
+.sac-code {
+  display: grid; gap: 2px; width: 100%; padding: 10px 14px; text-align: left; cursor: pointer;
+  background: #fdf0f3; border: 1px dashed rgba(194, 123, 144, .55); border-radius: 8px; color: var(--ink); transition: background .3s;
+}
+.sac-code:hover { background: #fbe5eb; }
+.sac-code small { font-size: .6rem; letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+.sac-code span { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: clamp(1.02rem, 4vw, 1.18rem); font-weight: 600; letter-spacing: .08em; color: var(--wine); word-break: break-all; }
+.sac-code i { display: inline-flex; align-items: center; gap: 5px; font-style: normal; font-size: .62rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.sac-code:focus-visible, .sac-btn:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; }
+.sac-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 11px 22px; border-radius: 999px; text-decoration: none;
+  background: var(--olive-dark); color: #fff; font-size: .74rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
+  box-shadow: 0 10px 22px -12px rgba(150, 80, 100, .7); transition: transform .3s var(--ease), background .3s;
+}
+.sac-btn:hover { background: var(--wine); transform: translateY(-1px); }
+.sac-how { font-size: .82rem; line-height: 1.5; color: var(--muted); }
+@media (max-width: 520px) {
+  .sac-body { grid-template-columns: 1fr; text-align: center; }
+  .sac-side { justify-items: center; }
+  .sac-code { text-align: center; }
+}
+
+.snap-outro { max-width: 520px; margin: clamp(34px, 6vw, 46px) auto 0; display: grid; gap: 10px; }
+.snap-outro p { font-family: var(--font-display); font-style: italic; font-size: clamp(1rem, 3.8vw, 1.15rem); line-height: 1.7; color: var(--ink-soft); }
+.snap-outro p:last-child { font-family: var(--font-script); font-style: normal; font-size: clamp(1.7rem, 6.5vw, 2.2rem); line-height: 1.25; color: var(--wine); }
+
+/* ─── Paper backdrop (components/PaperBackdrop.tsx): Snap & Share and RSVP share the opening's look ─── */
+.paper-bg .paper-flowers { z-index: 1; }
+.paper-flowers .ghost { opacity: .92; mix-blend-mode: normal; filter: drop-shadow(0 6px 8px rgba(150, 90, 110, .22)); }
+.paper-bg .intro-linen, .paper-bg .intro-leak { z-index: 2; }
+
+/* RSVP on the paper: a frosted white card with a fine rose double frame */
+.rsvp { isolation: isolate; color: var(--ink); background: radial-gradient(ellipse 90% 80% at 50% 45%, #fffafb 0%, #fbeef1 55%, #f3e3ea 100%); }
+.rsvp-panel {
+  background: rgba(255, 252, 253, .82); border-color: rgba(194, 123, 144, .45); text-shadow: none;
+  box-shadow: 0 2px 3px rgba(120, 70, 90, .1), 0 34px 70px -24px rgba(150, 90, 110, .4);
+}
+.rsvp-panel::before { border-color: rgba(194, 123, 144, .2); }
+.rsvp-panel .monogram { color: var(--olive-dark); }
+.rsvp-script { color: var(--wine); }
+.rsvp-title { color: var(--ink); }
+.rsvp-deadline { border-color: rgba(194, 123, 144, .4) !important; }
+.rsvp-deadline span { color: var(--ink-soft); }
+.rsvp-deadline strong { color: var(--wine); }
+.rsvp-deadline small { color: var(--wine); background: #fbe5eb; }
+.rsvp-text { color: var(--ink-soft); }
+.rsvp-btn { background: var(--olive-dark); color: #fff; box-shadow: 0 14px 30px -12px rgba(150, 80, 100, .6); }
+.rsvp-btn:hover { background: var(--wine); }
+.rsvp-btn:focus-visible { outline-color: var(--rose); }
+
+/* ─── Navbar: white over the hero; once scrolled, blush-white glass with a rose monogram, burger and RSVP pill ─── */
+.nav.solid {
+  background: rgba(255, 250, 251, .88); color: var(--wine);
+  box-shadow: 0 1px 0 rgba(194, 123, 144, .22), 0 10px 26px -20px rgba(150, 90, 110, .5);
+}
+.nav.solid .monogram { color: var(--wine); }
+.nav-rsvp:hover { background: #fff; border-color: #fff; color: var(--wine); }
+.nav.solid .nav-rsvp { background: var(--olive-dark); border-color: var(--olive-dark); color: #fff; }
+.nav.solid .nav-rsvp:hover { background: var(--wine); border-color: var(--wine); color: #fff; }
+/* menu open: no bar behind the close button; it is white over the photo (phones) and wine on the blush (desktop) */
+.nav.solid.menu-open, .nav.menu-open { background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; color: #fff; }
+.nav.menu-open .monogram { color: #fff; }
+@media (min-width: 760px) { .nav.solid.menu-open, .nav.menu-open, .nav.menu-open .monogram { color: var(--wine); } }
+
+/* text kept for screen readers only (e.g. the names beside the lettering image) */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* phones: the paper backdrop's blooms slip under the veil and keep to the edges, the veil is stronger in the middle,
+   and the heading and intro get a soft white halo, so the words in Snap & Share and RSVP read clearly */
+@media (max-width: 759px) {
+  .paper-bg .snap-shade { z-index: 2; background: radial-gradient(ellipse 120% 80% at 50% 50%, rgba(255, 250, 251, .96) 0%, rgba(255, 250, 251, .9) 55%, rgba(255, 250, 251, .55) 100%); }
+  .paper-bg .paper-flowers { z-index: 1; }
+  .paper-flowers .ghost { opacity: .55; --gs: 84px !important; }
+  .paper-flowers .ghost:nth-child(odd) { left: -6% !important; }
+  .paper-flowers .ghost:nth-child(even) { left: 94% !important; }
+  .paper-bg .intro-linen, .paper-bg .intro-leak { z-index: 3; }
+  .snap-eyebrow { color: var(--wine); }
+  .snap-title { color: var(--wine); text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
+  .snap-intro { color: var(--ink); font-weight: 500; text-shadow: 0 0 12px #fff, 0 0 4px #fff, 0 0 2px #fff; }
+  .snap-outro p, .rsvp-script, .rsvp-title { text-shadow: 0 0 12px #fff, 0 0 4px #fff; }
+}
+
+/* ─── RSVP modal: blush and rose, in the motif (no brown) ─── */
+.rm { background: rgba(176, 98, 122, .38); }
+.rm-card {
+  --rm-line: #f0d3dc; --rm-sage: #fdf0f4;
+  background: #fffdfd url("/textures/photo-paper.webp") 0 0 / 160px;
+  box-shadow: 0 40px 90px rgba(120, 50, 75, .35), 0 0 0 1px rgba(194, 123, 144, .35);
+}
+.rm-frame { border-color: rgba(194, 123, 144, .4); }
+.rm-close { background: #fdeef3; color: var(--wine); }
+.rm-close:hover { background: var(--olive-dark); color: #fff; }
+.rm-close:focus-visible { outline-color: var(--rose); }
+.rm-head { background: linear-gradient(180deg, #fdeef3, rgba(253, 238, 243, 0)); }
+.rm-head .monogram { color: var(--wine); }
+.rm-title { color: var(--wine); }
+.rm-eyebrow { color: var(--olive-dark); }
+.rm-sprig { color: var(--rose); }
+.rm-sprig svg path:last-child { fill: rgba(231, 183, 196, .45); }
+.rm-label { color: var(--wine); }
+.rm-label em, .rm-hint, .rf-tip, .rm-foot-hint small { color: #b48a98; }
+.rm-field input::placeholder, .rm-field textarea::placeholder, .rf-box input::placeholder { color: #c9a3b0; }
+.rm-field input:focus, .rm-field textarea:focus { border-color: var(--olive-dark); box-shadow: 0 0 0 3px rgba(231, 183, 196, .35); }
+.rm-choice:hover { border-color: var(--olive-dark); }
+.rm-choice:focus-visible { box-shadow: 0 0 0 3px rgba(231, 183, 196, .5); }
+.rm-radio { border-color: #e0b3c1; }
+.rm-choice.on { border-color: #8d7a9e; background: #8d7a9e; color: #fff; box-shadow: 0 8px 18px -10px rgba(110, 90, 130, .7); }
+.rm-choice.on .rm-radio { border-color: #fff; background: #fff; box-shadow: inset 0 0 0 2px #8d7a9e; }
+.rm-choice.on:first-child { border-color: var(--olive-dark); background: var(--olive-dark); box-shadow: 0 8px 18px -10px rgba(150, 80, 100, .7); }
+.rm-choice.on:first-child .rm-radio { border-color: #fff; background: #fff; box-shadow: inset 0 0 0 2px var(--olive-dark); }
+.rm-choice-no .rm-choice-ico { background: #f3eef8; }
+.rm-choice-no .rm-choice-ico svg { stroke: #8d7a9e; }
+.rm-stepper { border-color: #f0d3dc; }
+.rm-stepper button:disabled { color: #ecd5dc; }
+.rm-steps li { color: #cfa4b2; }
+.rm-steps li.on { color: var(--wine); }
+.rm-steps li.on span { background: var(--olive-dark); border-color: var(--olive-dark); color: #fff; box-shadow: 0 0 0 4px rgba(231, 183, 196, .45); }
+.rm-steps li.done { color: var(--olive-dark); }
+.rm-steps li.done span { background: #fdeef3; border-color: var(--olive-dark); color: var(--wine); }
+.rf-intro { color: var(--ink-soft); }
+.rf-box { box-shadow: 0 10px 24px -18px rgba(150, 80, 100, .45); }
+.rf-box:focus-within { border-color: var(--olive-dark); box-shadow: 0 0 0 4px rgba(231, 183, 196, .35), 0 14px 28px -18px rgba(150, 80, 100, .45); }
+.rf-glass { stroke: var(--olive-dark); }
+.rf-bar { background: linear-gradient(90deg, transparent, var(--olive-dark), transparent); }
+.rf-list button.on, .rf-list button:focus-visible { background: #fdeef3; }
+.rf-seat { color: var(--olive-dark); }
+.rf-skel span { background: linear-gradient(90deg, #f8e6ec 25%, #fdf4f7 50%, #f8e6ec 75%) 0 0 / 200% 100%; }
+.rf-none, .rt-text span { color: var(--ink-soft); }
+.rt { background: #fff; border-color: rgba(194, 123, 144, .45); box-shadow: 0 16px 30px -22px rgba(150, 80, 100, .55); }
+.rt::before { border-color: rgba(194, 123, 144, .35); }
+.rp button { border-color: #f0d3dc; }
+.rp button:hover { border-color: var(--olive-dark); }
+.rp button.on { box-shadow: 0 6px 14px -6px rgba(150, 80, 100, .7); color: #fff; }
+.rp button:focus-visible { box-shadow: 0 0 0 3px rgba(231, 183, 196, .55); }
+.rm-err { background: #fdecef; color: #a3485f; }
+.rm-foot { border-top-color: rgba(194, 123, 144, .22); }
+.rm-card-search .rm-foot::before { background: linear-gradient(90deg, transparent, rgba(194, 123, 144, .45), transparent); }
+.rm-submit { color: #fff; box-shadow: 0 12px 24px -12px rgba(150, 80, 100, .7); }
+.rm-submit:hover:not(:disabled) { background: var(--wine); }
+.rm-submit:focus-visible { outline-color: var(--rose); }
+.rm-seal { color: #fff; box-shadow: 0 0 0 5px rgba(231, 183, 196, .45), 0 12px 26px -10px rgba(150, 80, 100, .6); }
+.rm-link { color: var(--wine); border-bottom-color: rgba(176, 98, 122, .4); }
+.rt-seal { background: var(--olive-dark); color: #fff; }
+.rt-reset { color: var(--wine); }
+.rm-done { background: linear-gradient(180deg, #fdeef3, rgba(253, 238, 243, 0) 55%); }
+
+/* ─── Section butterflies (components/SectionButterflies.tsx): the garden's behaviour, one section each ─── */
+.sb-title, .sb-names { position: relative; display: inline-block; }
+.sgarden { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.sgarden.is-idle .bf-wing { animation-play-state: paused; }
+.tl2 { isolation: isolate; }
+.tl-bloom { overflow: visible; }
+
+/* ─── The Entourage: the RSVP's light blush paper, rose and ink type, blooms at the sides (components/Entourage.tsx) ─── */
+.ent-garden { position: relative; overflow: hidden; isolation: isolate; color: var(--ink);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, #fffafb 0%, #fbeef1 55%, #f3e3ea 100%); }
+/* the photo fades into the paper instead of into green */
+.ent-garden .ent-hero { background: transparent; z-index: 1; }
+.ent-garden .ent-hero .shade { background: linear-gradient(180deg, rgba(120, 60, 80, .22) 0%, rgba(120, 60, 80, 0) 30%, rgba(253, 240, 244, .45) 62%, rgba(252, 240, 243, .88) 82%, #fcf1f4 94%); }
+.ent-garden .entourage { z-index: 2; }
+.ent-garden .ent-heading { position: relative; display: inline-block; color: var(--wine); text-shadow: 0 0 18px #fff, 0 0 6px #fff; }
+.ent-garden .ent-families { color: var(--ink-soft); }
+.ent-garden .ent-role { color: var(--olive-dark); }
+.ent-garden .ent-names li { color: var(--ink); }
+.ent-garden .ent-part { color: var(--wine); }
+.ent-bloom { position: absolute; z-index: 1; width: clamp(130px, 17vw, 220px); aspect-ratio: 1; pointer-events: none; opacity: .9; }
+.ent-bloom img { position: absolute; height: auto; filter: drop-shadow(0 8px 12px rgba(150, 90, 110, .25)); animation: bloomSway 9s ease-in-out infinite alternate; }
+.ent-bloom img:first-child { width: 70%; left: 0; top: 0; }
+.ent-bloom img:last-child { width: 48%; right: 0; bottom: 0; animation-delay: -4s; }
+.eb-l { left: -44px; top: 48%; rotate: -12deg; }
+.eb-r { right: -44px; bottom: 5%; rotate: 160deg; }
+@media (max-width: 759px) { .ent-bloom { width: 104px; opacity: .7; } .eb-l { left: -38px; } .eb-r { right: -38px; } }
+@media (prefers-reduced-motion: reduce) { .ent-bloom img { animation: none; } }

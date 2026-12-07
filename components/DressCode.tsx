@@ -1,19 +1,80 @@
 "use client";
-import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
-import { IconChevron } from "./Icons";
+import SectionButterflies from "./SectionButterflies";
+import type { DressGroup } from "@/lib/wedding";
 
-// Bold every "Semi formal / Formal" (any case/spacing) so the attire stands out.
+// Bold every "Semi formal / Formal" or "Formal / Semi-Formal" (any case/spacing) so the attire stands out.
 function highlightAttire(text: string) {
-  return text.split(/(semi[\s-]?formal\s*\/\s*formal)/gi).map((part, i) =>
+  return text.split(/((?:semi[\s-]?formal\s*\/\s*formal)|(?:formal(?:\s+attire)?\s*\/\s*semi[\s-]?formal))/gi).map((part, i) =>
     i % 2 === 1 ? <strong key={i} className="attire-hl">{part}</strong> : part
+  );
+}
+
+/** A palette as plain colour circles, each with its name beneath. */
+function PaintPalette({ colors, names = [], label }: { colors: string[]; names?: string[]; label: string }) {
+  return (
+    <ul className={`paint paint-n${Math.min(colors.length, 6)}`} aria-label={label}>
+      {colors.map((c, i) => (
+        <li key={c + i} className="paint-swatch" style={{ ["--c" as string]: c, ["--i" as string]: i }}>
+          <span className="paint-dot" />
+          <span className="paint-name">{names[i] || c.toUpperCase()}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function AttireCard({ g, i }: { g: DressGroup; i: number }) {
+  const { motif } = useWedding();
+  // a palette colour that is also a motif colour borrows its name
+  const colorNames = (cs: string[]) => cs.map((c) => motif.find((m) => m.hex.toLowerCase() === c.toLowerCase())?.name ?? "");
+  const pics = [
+    g.image && { src: g.image, label: g.imageLabel },
+    g.image2 && { src: g.image2, label: g.image2Label },
+  ].filter(Boolean) as { src: string; label?: string }[];
+  return (
+    <article className={`attire-card reveal d${Math.min(i, 2) + 1} ${pics.length > 1 ? "has-pair" : ""}`}>
+      <header className="ac-head">
+        <span className="ac-orn" aria-hidden />
+        <h3 className="ac-title">{g.title}</h3>
+        {g.intro && <p className="ac-intro">{highlightAttire(g.intro)}</p>}
+      </header>
+
+      {pics.length > 0 && (
+        <div className="ac-pics">
+          {pics.map((p) => (
+            <figure key={p.src} className="ac-pic">
+              <img src={p.src} alt={`${g.title}${p.label ? ` — ${p.label}` : ""} attire inspiration`} loading="lazy" decoding="async" />
+              {p.label && <figcaption>{p.label}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      )}
+
+      {(g.gentlemen || g.ladies) && (
+        <div className="attire">
+          {g.gentlemen && <div className="attire-col"><h4>Gentlemen</h4><p>{highlightAttire(g.gentlemen)}</p></div>}
+          {g.gentlemen && g.ladies && <span className="attire-sep" aria-hidden />}
+          {g.ladies && <div className="attire-col"><h4>Ladies</h4><p>{highlightAttire(g.ladies)}</p></div>}
+        </div>
+      )}
+
+      {g.colors.length > 0 && (
+        <div className="ac-palette">
+          <small>Palette</small>
+          <PaintPalette colors={g.colors} names={g.colorNames ?? colorNames(g.colors)} label={`${g.title} colour palette`} />
+        </div>
+      )}
+
+      {g.note && <p className="ac-note">{g.note}</p>}
+      {g.closing && <p className="ac-closing">{g.closing}</p>}
+    </article>
   );
 }
 
 export default function DressCode() {
   const wedding = useWedding();
-  const [open, setOpen] = useState<number | null>(null); // every group starts closed; tap one to open it
   const dc = wedding.dressCode;
   const groups = dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden);
   const showMotif = dc.showMotif !== false && wedding.motif.length > 0;
@@ -50,48 +111,14 @@ export default function DressCode() {
             </div>
           )}
           {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
-          {groups.length > 0 && (
-            <div className="acc reveal d1">
-              {groups.map((g, i) => {
-                const isOpen = open === i;
-                return (
-                  <div key={g.title + i} className={`acc-item ${isOpen ? "open" : ""}`}>
-                    <button className="acc-btn" onClick={() => setOpen(isOpen ? null : i)} aria-expanded={isOpen}>
-                      <span className="acc-title">{g.title}</span>
-                      <span className="acc-icon" aria-hidden><IconChevron /></span>
-                    </button>
-                    <div className="acc-panel" role="region" aria-hidden={!isOpen}>
-                      <div>
-                        <div className="acc-content">
-                          {g.image && (
-                            <img className="acc-img" src={g.image} alt={`${g.title} attire`} loading="lazy" decoding="async" />
-                          )}
-                          {(g.gentlemen || g.ladies) && (
-                            <div className="attire">
-                              {g.gentlemen && <div className="attire-col"><h4>Gentlemen</h4><p>{highlightAttire(g.gentlemen)}</p></div>}
-                              {g.gentlemen && g.ladies && <span className="attire-sep" aria-hidden />}
-                              {g.ladies && <div className="attire-col"><h4>Ladies</h4><p>{highlightAttire(g.ladies)}</p></div>}
-                            </div>
-                          )}
-                          {g.colors.length > 0 && (
-                            <div className="swatches">
-                              <small>Palette</small>
-                              <span className="swatch-row">
-                                {g.colors.map((c, k) => <span key={c + k} className="swatch" style={{ background: c }} title={c} />)}
-                              </span>
-                            </div>
-                          )}
-                          {g.note && <p className="acc-note">{g.note}</p>}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
+        {groups.length > 0 && (
+          <div className="attire-cards">
+            {groups.map((g, i) => <AttireCard key={g.title + i} g={g} i={i} />)}
+          </div>
+        )}
       </div>
+      <SectionButterflies id="dresscode" perch=".dress-hero .title, .dress-guide, .ac-title, .ac-pic, .motif, .ac-palette small" count={3} />
     </section>
   );
 }

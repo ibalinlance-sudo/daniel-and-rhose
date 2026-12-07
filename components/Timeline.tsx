@@ -1,12 +1,17 @@
 "use client";
-// "Order of the Day": an illustrated timeline. Each moment flies in from its own side as it scrolls into view, and a gold line
-// fills down the timeline as you read, lighting each icon it reaches. Phones: line on the left;
+// "Order of the Day": a spring garden timeline. Each moment is marked by a watercolour bloom on a fine sage vine and wears
+// one of the motif pastels; it flies in from its own side as it scrolls into view, and the vine fills as you read,
+// opening each bloom it reaches. Phones: line on the left;
 // desktop: line in the middle with the moments alternating either side.
 import { useEffect, useRef, useState } from "react";
-import { timelineIcon } from "@/lib/timeline";
 import { IconPin } from "./Icons";
+import SectionButterflies from "./SectionButterflies";
 
-type Item = { time: string; label: string; place?: string; note?: string; icon?: string };
+// a bloom for each moment (public/decoration/flowers), in turn
+const BLOOMS = [5, 9, 2, 12, 7, 14, 3, 11];
+
+type Activity = { name: string; text?: string };
+type Item = { time: string; label: string; place?: string; note?: string; icon?: string; activities?: Activity[] };
 
 export default function Timeline({ items }: { items: Item[] }) {
   const ref = useRef<HTMLOListElement>(null);
@@ -53,20 +58,31 @@ export default function Timeline({ items }: { items: Item[] }) {
 
   return (
     <div className="tl2">
+      {/* butterflies that flutter in and settle on the blooms and cards (tap one to send it off) */}
+      <SectionButterflies id="timeline" perch=".tl-bloom, .tl2-card" count={3} />
       <span className="tl2-line" aria-hidden><span className="tl2-fill" style={{ transform: `scaleY(${progress})` }} /></span>
       <ol ref={ref} className="tl2-list">
       {items.map((s, i) => {
-        const icon = timelineIcon(s);
         return (
-          <li key={s.label + i} data-i={i} className={`tl2-item ${i % 2 ? "is-r" : "is-l"} ${seen.has(i) ? "on" : ""} ${i <= lit ? "lit" : ""}`}>
-            <span className="tl2-badge" aria-hidden>
-              {icon ? <span className="tl2-icon" style={{ WebkitMaskImage: `url("${icon}")`, maskImage: `url("${icon}")` }} /> : <span className="tl2-dot" />}
+          <li key={s.label + i} data-i={i} className={`tl2-item ${i % 2 ? "is-r" : "is-l"} ${seen.has(i) ? "on" : ""} ${i <= lit ? "lit" : ""} tone-${i % 5}`}>
+            <span className="tl2-badge tl-bloom" aria-hidden>
+              <img src={`/decoration/flowers/f${BLOOMS[i % BLOOMS.length]}.webp`} alt="" loading="lazy" decoding="async" />
             </span>
             <div className="tl2-card">
               <span className="tl2-time">{s.time}</span>
               <span className="tl2-label">{s.label}</span>
               {s.place && <span className="tl2-place"><IconPin aria-hidden />{s.place}</span>}
               {s.note && <span className="tl2-note">{s.note}</span>}
+              {s.activities && s.activities.length > 0 && (
+                <ul className="tl2-acts">
+                  {s.activities.map((a, k) => (
+                    <li key={a.name + k} className={`tl2-act tone-${(k + 1) % 5}`}>
+                      <span className="tl2-act-dot" aria-hidden />
+                      <span><b>{a.name}</b>{a.text && <small>{a.text}</small>}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </li>
         );

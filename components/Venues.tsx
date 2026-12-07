@@ -132,6 +132,8 @@ export default function Venues() {
           <div className="schedule">
             <header className="sec-head reveal">
               <p className="eyebrow">Order of the Day</p>
+              {wedding.scheduleTitle && <h3 className="title schedule-title">{wedding.scheduleTitle}</h3>}
+              {wedding.scheduleIntro && <p className="lead schedule-intro">{wedding.scheduleIntro}</p>}
             </header>
             <Timeline items={wedding.schedule} />
           </div>

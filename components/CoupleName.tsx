@@ -7,8 +7,8 @@ import { useWedding } from "./WeddingProvider";
 export default function CoupleName({ tone = "ink", className = "", amp = "&", onDark = false }: { tone?: "ink" | "light"; className?: string; amp?: string; onDark?: boolean }) {
   const w = useWedding();
   const src = (onDark && w.nameImageLight) || w.nameImage;
-  if (!src) return <>{w.bride} <span className="amp">{amp}</span> {w.groom}</>;
-  const label = `${w.bride} and ${w.groom}`; // as the lettering reads
+  if (!src) return <>{w.groom} <span className="amp">{amp}</span> {w.bride}</>;
+  const label = `${w.groom} and ${w.bride}`; // as the lettering reads
   if (tone === "ink") return <img className={`couple-name ${className}`} src={src} alt={label} decoding="async" />;
   const mask = `url("${src}")`;
   return <span className={`couple-name couple-name-mask ${className}`} role="img" aria-label={label} style={{ WebkitMaskImage: mask, maskImage: mask }} />;

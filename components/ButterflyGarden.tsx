@@ -16,12 +16,12 @@ import type { FreeButterfly } from "./EnvButterflies";
 type B = {
   id: number; x: number; y: number; vx: number; vy: number; heading: number; scale: number; size: number; flap: number;
   mode: "fly" | "rest"; tx: number; ty: number; land: boolean; until: number; restHeading: number;
-  seed: number; speed: number; startled: number; hops: number;
+  seed: number; speed: number; startled: number; hops: number; kind: number;
 };
 
 // what a butterfly may land on (whatever of these is on screen). Never buttons a guest needs to tap (View Invitation,
 // the FAQ questions): a butterfly on top would take that tap.
-const PERCH = [".env-card", ".env-pocket", ".cl", ".intro-names", "main img", ".title", ".story-photo", ".footer-seal", "h2"].join(",");
+const PERCH = [".env-card", ".env-pocket", ".cl", ".intro-names", "main img", ".title", ".sb-strip", ".footer-seal", "h2"].join(",");
 const SPACE = 78; // px kept between butterflies (resting spots and in the air), at size 1
 
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
@@ -84,7 +84,7 @@ export default function ButterflyGarden() {
       const id = nextId.current++;
       const now = performance.now();
       const b: B = {
-        id, x: d.x, y: d.y, vx: d.vx, vy: d.vy, heading: d.heading, scale: d.scale, size: d.size, flap: d.flap,
+        id, x: d.x, y: d.y, vx: d.vx, vy: d.vy, heading: d.heading, scale: d.scale, size: d.size, flap: d.flap, kind: d.kind ?? id,
         mode: "fly", tx: 0, ty: 0, land: false, until: 0, restHeading: 0,
         seed: Math.random() * 100, speed: rnd(80, 125) * (0.8 + d.size * 0.25), startled: 0, hops: 0,
       };
@@ -166,10 +166,29 @@ export default function ButterflyGarden() {
       takeOff(b, performance.now(), { x: e.clientX, y: e.clientY + window.scrollY });
     };
 
+    // visitors: now and then a new butterfly flutters in from a side of the screen and joins the others, with the same
+    // wandering, landing and resting. Only while the page is on screen, and only up to a few at a time.
+    const MAX = window.innerWidth < 760 ? 6 : 9;
+    let visit: ReturnType<typeof setTimeout>;
+    const visitor = () => {
+      if (document.visibilityState === "visible" && bs.current.length < MAX) {
+        const W = window.innerWidth, H = window.innerHeight, fromLeft = Math.random() < 0.5;
+        const y = window.scrollY + rnd(H * 0.15, H * 0.7), size = rnd(0.55, 0.95);
+        const vx = (fromLeft ? 1 : -1) * rnd(60, 90), vy = rnd(-30, 10);
+        onFree(new CustomEvent<FreeButterfly>("butterfly:free", { detail: {
+          x: fromLeft ? -40 : W + 40, y, vx, vy, heading: Math.atan2(vy, vx) * 180 / Math.PI + 90,
+          scale: size, size, flap: rnd(0.12, 0.17), kind: Math.floor(Math.random() * 100),
+        } }));
+      }
+      visit = setTimeout(visitor, rnd(18000, 32000));
+    };
+    visit = setTimeout(visitor, rnd(9000, 14000));
+
     window.addEventListener("butterfly:free", onFree);
     window.addEventListener("butterflies:scatter", scatter);
     window.addEventListener("pointerdown", onDown);
     return () => {
+      clearTimeout(visit);
       cancelAnimationFrame(raf);
       window.removeEventListener("butterfly:free", onFree);
       window.removeEventListener("butterflies:scatter", scatter);
@@ -187,7 +206,7 @@ export default function ButterflyGarden() {
             ref={(el) => { if (el) els.current.set(id, el); else els.current.delete(id); }}
             style={{ transform: b ? `translate(${b.x}px, ${b.y - (typeof window === "undefined" ? 0 : window.scrollY)}px) rotate(${b.heading}deg) scale(${b.scale})` : undefined,
               "--flap": `${b?.flap ?? 0.16}s`, "--flap-delay": `${-(id % 5) * 0.05}s`, "--rest-delay": `${-(id % 5) * 0.7}s` } as React.CSSProperties}>
-            <ButterflyArt id={`g${id}`} />
+            <ButterflyArt id={`g${id}`} kind={b?.kind ?? id} />
           </span>
         );
       })}

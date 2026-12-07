@@ -2,14 +2,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconCopy } from "./Icons";
+import SectionButterflies from "./SectionButterflies";
 import { useToast, copyText } from "./useToast";
 
 // photos never shown in "Our Story in Frames", even if they are in the gallery list
-const HIDDEN = new Set([
-  "/images/portrait/couples (4).webp",
-  "/images/portrait/couples (15).webp",
-  "/images/portrait/couples (60).webp",
-]);
+const HIDDEN = new Set<string>([]); // e.g. "/images/portrait/couples (4).webp"
 const isHidden = (src: string) => {
   try { return HIDDEN.has(decodeURI(src.split(/[?#]/)[0])); } catch { return HIDDEN.has(src); }
 };
@@ -61,6 +58,7 @@ export default function Gallery() {
           ))}
         </div>
       </div>
+      <SectionButterflies id="frames" perch=".sec-head .title, .gal-tag-name, .g-item" count={3} />
 
       {idx !== null && (
         <div className="lightbox" role="dialog" aria-modal="true" onClick={() => setIdx(null)}>
